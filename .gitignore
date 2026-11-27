@@ -21,3 +21,11 @@ __pycache__/
 htmlcov/
 
 /job-discovery-service.zip
+# Historical experiments and generated artifacts
+/batch-results/
+/demo-output/
+/submission/
+/verification/
+*.log
+*.zip
+*.sqlite3

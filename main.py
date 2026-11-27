@@ -8,6 +8,12 @@ from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field, ValidationError
 
+from job_intelligence import (
+    JobExtractionInput,
+    JobExtractionResult,
+    UnsupportedJobSourceError,
+    extract_job,
+)
 from langextract_requirements import (
     LANGEXTRACT_PROMPT_VERSION,
     LangExtractRequirementError,
@@ -341,6 +347,14 @@ def preview_job(job: JobInput):
         "description_length": len(job.description),
         "message": "Job recieved successfully",
     }
+
+
+@app.post("/jobs/extract", response_model=JobExtractionResult)
+def preview_job_extraction(job: JobExtractionInput) -> JobExtractionResult:
+    try:
+        return extract_job(job, ollama_call=call_ollama, model_name=OLLAMA_MODEL)
+    except UnsupportedJobSourceError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from error
 
 
 @app.post("/resumes/preview")
