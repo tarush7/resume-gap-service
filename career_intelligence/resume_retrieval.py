@@ -11,8 +11,8 @@ from typing import Callable
 import httpx
 
 from .contracts import ResumeIntelligence
-from .extraction_planner import ExtractionBatch, SourceSlice
-from .source_index import build_source_index, IndexedSource
+from .retrieval_context import build_contexts, fingerprint, replay_retrieval, resume_blocks
+from .source_index import IndexedSource
 
 
 MODEL = "nomic-embed-text:v1.5"
@@ -67,11 +67,8 @@ def retrieve(
     """Index source blocks once and search every supplied requirement."""
     if not queries or any(not query.strip() for query in queries) or top_k < 1:
         raise ValueError("Supply nonblank requirements and a positive top-k")
-    document = resume.document
-    slices = tuple(SourceSlice(c.chunk_id, c.section, c.start_pos, c.end_pos, c.text)
-                   for c in document.chunks)
-    batch = ExtractionBatch(f"{resume.resume_version}:retrieval", slices, (), 0)
-    blocks = build_source_index(document, batch).blocks
+    blocks = resume_blocks(resume)
+    contexts = build_contexts(resume, blocks)
     passage_vectors = _embeddings(
         embed, [f"search_document: {block.evidence.quote}" for block in blocks],
     )
@@ -96,12 +93,14 @@ def retrieve(
         hybrid = sorted(fusion, key=lambda i: (-fusion[i], -similarities[i], i))
 
         def hits(ranking: list[int]) -> list[dict]:
-            return [_format_hit(blocks[i], overlaps[i], similarities[i])
+            return [{**_format_hit(blocks[i], overlaps[i], similarities[i]),
+                     'context': contexts[blocks[i].source_id]}
                     for i in ranking[:top_k]]
 
         results.append({"requirement": query, "lexical": hits(lexical),
                         "vector": hits(vector), "hybrid": hits(hybrid)})
-    return {"resume_version": resume.resume_version, "blocks_indexed": len(blocks),
+    return {"resume_version": resume.resume_version, "resume_sha256": fingerprint(resume),
+            "blocks_indexed": len(blocks),
             "top_k": top_k, "queries": results}
 
 
@@ -119,7 +118,18 @@ def main() -> None:
     parser.add_argument("--comparison", type=Path, action="append", default=[],
                         help="Add requirements from an existing comparison report")
     parser.add_argument("--top-k", type=int, default=5)
+    parser.add_argument("--replay", type=Path, help="Rebuild contexts from saved rankings offline")
     args = parser.parse_args()
+    if args.replay:
+        if args.query or args.comparison:
+            parser.error("Replay uses only the saved queries")
+        try:
+            resume = ResumeIntelligence.model_validate_json(args.resume.read_bytes())
+            report = replay_retrieval(resume, json.loads(args.replay.read_bytes()))
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+            parser.error(f"Cannot verify saved retrieval ({type(error).__name__})")
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        return
     base_url = os.environ.get("OLLAMA_URL")
     if not base_url:
         parser.error("Set OLLAMA_URL to the Ollama server with the embedding model installed")
