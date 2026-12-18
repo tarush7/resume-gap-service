@@ -4,3 +4,6 @@ langextract==1.7.0
 pydantic==2.13.5
 python-dotenv==1.2.3
 uvicorn==0.53.0
+
+markdown-it-py==4.2.0
+semchunk==4.1.1

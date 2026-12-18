@@ -29,3 +29,12 @@ htmlcov/
 *.log
 *.zip
 *.sqlite3
+
+# Private pilot input, exports and captured model replies
+/benchmarks/*.json
+/benchmarks/*.jsonl
+/benchmarks/*.txt
+/benchmarks/*.pdf
+/benchmarks/*.bak
+/benchmarks/replay_real_resume.py
+/workflow_executions.json
