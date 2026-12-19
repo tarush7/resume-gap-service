@@ -76,8 +76,12 @@ def _write(path: Path, replies: list[dict]) -> None:
             temporary.unlink(missing_ok=True)
 
 
+class CacheMissError(Exception):
+    """No verified complete JD extraction is available locally."""
+
+
 def extract_job_cached(
-    document: SourceDocument, send: Sender, *, cache_dir: Path, backend: str,
+    document: SourceDocument, send: Sender | None, *, cache_dir: Path, backend: str,
     refresh: bool = False,
 ) -> tuple[ExtractionRun, bool]:
     """Return the extraction and whether it used only cached replies."""
@@ -89,6 +93,9 @@ def extract_job_cached(
                 return _replay(document, saved), True
         except (OSError, UnicodeError, json.JSONDecodeError, _ReplayMismatch):
             pass
+
+    if send is None:
+        raise CacheMissError("No complete matching cache entry")
 
     replies = []
 

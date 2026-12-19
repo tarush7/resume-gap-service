@@ -15,7 +15,7 @@ from .document_processing import process_document
 from .experience_fit import evaluate_experience
 from .extraction_engine import ExtractionRun, make_ollama_sender
 from .fit_score import score_fit
-from .job_extraction_cache import extract_job_cached
+from .job_extraction_cache import CacheMissError, extract_job_cached
 from .resume_timeline import calculate_resume_timeline
 from .skill_fit import evaluate_skills, remove_experience_duplicates
 
@@ -54,7 +54,9 @@ def main() -> int:
         default=Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache")
         / "ascend" / "job-extraction",
     )
-    parser.add_argument("--refresh-jd", action="store_true", help="Re-extract the JD with Ollama")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--cache-only", action="store_true", help="Fail on a miss without sending a request")
+    mode.add_argument("--refresh-jd", action="store_true", help="Re-extract the JD with Ollama")
     args = parser.parse_args()
 
     try:
@@ -77,10 +79,13 @@ def main() -> int:
         parser.error("Set OLLAMA_URL to your Ollama server URL")
 
     document = process_document(args.job_id, "job_description", job["job_description"])
-    run, cache_hit = extract_job_cached(
-        document, make_ollama_sender(server_url), cache_dir=args.jd_cache_dir,
-        backend=server_url.rstrip("/"), refresh=args.refresh_jd,
-    )
+    try:
+        run, cache_hit = extract_job_cached(
+            document, None if args.cache_only else make_ollama_sender(server_url),
+            cache_dir=args.jd_cache_dir, backend=server_url.rstrip("/"), refresh=args.refresh_jd,
+        )
+    except CacheMissError:
+        parser.error("JD cache miss. No request sent. Check the backend, input and extraction version.")
     print(f"JD extraction cache: {'hit' if cache_hit else 'miss'}", file=sys.stderr)
     report = compare_resume_experience(run, resume, as_of=args.as_of)
     print(json.dumps(report, indent=2, ensure_ascii=False))
