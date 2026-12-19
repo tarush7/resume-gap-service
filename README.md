@@ -28,6 +28,14 @@ Ascend transforms unstructured job descriptions and resumes into structured, reu
 
 HLD v1.1 finalized. Implementation in progress.
 
-Local regression baseline: 427 passing tests.
+The career intelligence pilot is available through Python modules. Its semantic review output remains separate from scoring. No live database setup is needed for the portable tests.
 
-Some legacy tests require locally retained fixtures.
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+python -m pytest -q
+python -m benchmarks.benchmark_resume_review
+```
+
+The benchmark defaults to scripted vectors and responses. Private historical tests skip when the verification directory is absent. See [office validation](ASCEND_GPU_VALIDATION_GUIDE.md), [test results](ASCEND_TEST_REPORT.md), [sprint ledger](ASCEND_AUTONOMOUS_DEVELOPMENT_LOG.md) and [handoff](ASCEND_NEXT_SESSION_CONTEXT.md). SQL under sql/pilot is for an isolated evaluation database only.
