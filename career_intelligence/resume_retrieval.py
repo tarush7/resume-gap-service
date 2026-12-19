@@ -2,21 +2,19 @@
 
 import argparse
 import json
-import math
 import os
 from pathlib import Path
 import re
-from typing import Callable
 
 import httpx
 
 from .contracts import ResumeIntelligence
+from .embedding_cache import CachedEmbedder, Embed, normalized, ollama_embedder
 from .retrieval_context import build_contexts, fingerprint, replay_retrieval, resume_blocks
 from .source_index import IndexedSource
 
 
 MODEL = "nomic-embed-text:v1.5"
-Embed = Callable[[list[str]], list[list[float]]]
 TERMS = re.compile(r"[^\W_]+(?:[+#]+)?", re.UNICODE)
 STOP_WORDS = {"a", "an", "and", "for", "in", "of", "or", "the", "to", "with"}
 
@@ -35,20 +33,7 @@ def _terms(text: str) -> set[str]:
 
 
 def _embeddings(embed: Embed, texts: list[str]) -> list[tuple[float, ...]]:
-    vectors = embed(texts)
-    if not isinstance(vectors, list) or len(vectors) != len(texts):
-        raise ValueError("Embedding response count does not match the request")
-    normalized = []
-    for vector in vectors:
-        if (not isinstance(vector, list) or not vector
-                or any(type(value) not in (float, int) or not math.isfinite(value)
-                       for value in vector)):
-            raise ValueError("Embedding response contains an invalid vector")
-        norm = math.hypot(*vector)
-        if not norm or not math.isfinite(norm):
-            raise ValueError("Invalid embedding norm")
-        normalized.append(tuple(value / norm for value in vector))
-    return normalized
+    return normalized(embed(texts), len(texts))
 
 
 def _format_hit(block: IndexedSource, lexical: int, similarity: float) -> dict:
@@ -119,9 +104,13 @@ def main() -> None:
                         help="Add requirements from an existing comparison report")
     parser.add_argument("--top-k", type=int, default=5)
     parser.add_argument("--replay", type=Path, help="Rebuild contexts from saved rankings offline")
+    parser.add_argument("--embedding-cache-dir", type=Path, help="Private directory for reusable vectors")
+    parser.add_argument("--refresh-embeddings", action="store_true")
     args = parser.parse_args()
+    if args.refresh_embeddings and not args.embedding_cache_dir:
+        parser.error("Refresh requires --embedding-cache-dir")
     if args.replay:
-        if args.query or args.comparison:
+        if args.query or args.comparison or args.embedding_cache_dir:
             parser.error("Replay uses only the saved queries")
         try:
             resume = ResumeIntelligence.model_validate_json(args.resume.read_bytes())
@@ -138,27 +127,16 @@ def main() -> None:
         queries = args.query + [query for path in args.comparison
                                 for query in _comparison_queries(path)]
         with httpx.Client(timeout=120) as client:
-            def embed(texts: list[str]) -> list[list[float]]:
-                vectors = []
-                for start in range(0, len(texts), 32):
-                    response = client.post(
-                        base_url.rstrip("/") + "/api/embed",
-                        json={"model": MODEL, "input": texts[start:start + 32],
-                              "truncate": False},
-                    )
-                    response.raise_for_status()
-                    batch = response.json()["embeddings"]
-                    if not isinstance(batch, list) or len(batch) != len(texts[start:start + 32]):
-                        raise ValueError("Ollama returned an unexpected number of embeddings")
-                    vectors.extend(batch)
-                return vectors
-
+            embed = ollama_embedder(client, base_url, MODEL, args.embedding_cache_dir,
+                                    args.refresh_embeddings)
             report = retrieve(resume, queries, embed, top_k=args.top_k)
+            if isinstance(embed, CachedEmbedder):
+                report["embedding_cache"] = {"hits": embed.hits, "misses": embed.misses}
     except httpx.HTTPStatusError as error:
         parser.error(f"Ollama embedding request returned HTTP {error.response.status_code}. "
                      f"Check whether {MODEL} is installed and each input fits its context.")
     except (OSError, httpx.HTTPError, ValueError, KeyError, TypeError) as error:
-        parser.error(str(error))
+        parser.error(f"Retrieval failed ({type(error).__name__}). Check inputs and embedding model.")
     print(json.dumps({"embedding_model": MODEL, **report}, ensure_ascii=False, indent=2))
 
 

@@ -23,3 +23,9 @@ python -m pytest -q test_retrieval_context.py initially failed on an indented Sk
 M1 committed as c452c687854ae019a2d388498295617ee1b5e1e3. Added career_intelligence/semantic_review.py and test_semantic_review.py. No new dependencies. Validate the JD quote against its original offsets and every résumé hit against the selected document. Reuse the planner budget, existing sender and complete-response parser. Keep per-item evidence permissions, abstentions and failures explicit. No change to weighted scoring. No automatic retries or external calls in dry-run.
 
 python -m pytest -q test_semantic_review.py passed 21 tests in 0.45s. Simulated replies exercised a successful wrapped citation, cross-item rejection, invalid schema, incomplete and truncated replies, timeout isolation, bad inputs and budget deferral. pip check passed. Citation validity establishes provenance only. Live semantic correctness, prompt calibration and GPU timings remain open. Next reuse embeddings and test rankings on multiple jobs.
+
+## M3 · Reuse vectors · checkpoint "feat: reuse private embedding vectors by content and Ollama model digest"
+
+M2 committed as 84cc99f5de10d6a4b729a452c2241ddd3672fa95. Added career_intelligence/embedding_cache.py and test_embedding_cache.py, refactored resume_retrieval.py to share the Ollama embedding client. No new dependencies. The optional directory stores checksummed numeric arrays only, with private atomic files. Keys include exact prefixed input, backend, tag and digest so identical blocks can be reused across versions. Treat vectors as sensitive. With caching enabled the server must expose /api/tags.
+
+python -m pytest -q test_embedding_cache.py test_semantic_review.py test_retrieval_context.py passed 52 tests in 0.50s. Mocked HTTP tests observed 32+1 inputs, zero repeated embedding calls and 32+1 after a model change. No live speed claim. Next benchmark retrieval and review across multiple JDs.
