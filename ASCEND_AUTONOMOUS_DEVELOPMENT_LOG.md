@@ -29,3 +29,9 @@ python -m pytest -q test_semantic_review.py passed 21 tests in 0.45s. Simulated 
 M2 committed as 84cc99f5de10d6a4b729a452c2241ddd3672fa95. Added career_intelligence/embedding_cache.py and test_embedding_cache.py, refactored resume_retrieval.py to share the Ollama embedding client. No new dependencies. The optional directory stores checksummed numeric arrays only, with private atomic files. Keys include exact prefixed input, backend, tag and digest so identical blocks can be reused across versions. Treat vectors as sensitive. With caching enabled the server must expose /api/tags.
 
 python -m pytest -q test_embedding_cache.py test_semantic_review.py test_retrieval_context.py passed 52 tests in 0.50s. Mocked HTTP tests observed 32+1 inputs, zero repeated embedding calls and 32+1 after a model change. No live speed claim. Next benchmark retrieval and review across multiple JDs.
+
+## M4 · Cross-job evaluation · checkpoint "test: separate retrieval misses and unsupported credit across labeled jobs"
+
+M3 committed as 1f74bbd451a1744617d15d8eb02513613877cc05. Added benchmarks/benchmark_resume_review.py and test_benchmark_resume_review.py. No new dependencies. Reuse the actual retrieval and review paths. Separate raw and contextual span hits, rank, false demonstrated claims, unsupported citations and protocol failures. The optional private label set requires explicit live opt-in and verified source quotes.
+
+python -m pytest -q test_benchmark_resume_review.py passed 4 tests in 0.28s. python -m benchmarks.benchmark_resume_review exercised three synthetic jobs with nine scripted outcomes. Six labeled spans, four raw and five expanded lexical hits, five raw and six expanded hybrid hits. All nine scripted outcomes matched. Injecting unsupported PRD authorship raised false credit to one. This validates the evaluator, not model accuracy. Next test a staged skill registry and distinct-job analytics without connecting to Nhost.
