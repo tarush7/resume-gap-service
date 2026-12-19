@@ -103,7 +103,7 @@ def _comparison(r, job_id, jd, cases):
     return comparison
 
 
-def evaluate(r, jobs, cases, embed, send, *, top_k=5):
+def evaluate(r, jobs, cases, embed, send, *, top_k=5, passages="fragments"):
     keys = [(c.job_id, c.requirement) for c in cases]
     if not cases or len(set(keys)) != len(keys):
         raise ValueError("Supply unique job and requirement labels")
@@ -112,7 +112,7 @@ def evaluate(r, jobs, cases, embed, send, *, top_k=5):
             raise ValueError("Support label absent from resume")
     groups = {j: [c for c in cases if c.job_id == j] for j in dict.fromkeys(c.job_id for c in cases)}
     comparisons = {j: _comparison(r, j, jobs[j], group) for j, group in groups.items()}
-    ranking = retrieve(r, [c.requirement for c in cases], embed, top_k=top_k)
+    ranking = retrieve(r, [c.requirement for c in cases], embed, top_k=top_k, passages=passages)
     by_name = {q["requirement"]: q for q in ranking["queries"]}
     methods = {}
     for method in ("lexical", "vector", "hybrid"):
@@ -139,7 +139,7 @@ def evaluate(r, jobs, cases, embed, send, *, top_k=5):
                 result=verdict, status=row["status"], cited_support=supported,
                 false_credit=verdict == "demonstrated" and (not supported or c.expected != verdict),
                 matched=c.expected == verdict and (verdict not in ("demonstrated","partial") or supported)))
-    return dict(jobs=len(groups), checks=len(details), top_k=top_k, retrieval=methods,
+    return dict(passages=passages, jobs=len(groups), checks=len(details), top_k=top_k, retrieval=methods,
                 hybrid_review_calls=calls, matched=sum(d["matched"] for d in details),
                 false_credit=sum(d["false_credit"] for d in details),
                 protocol_failures=sum(d["status"] not in ("accepted","deferred_duration") for d in details),
@@ -152,6 +152,7 @@ def main():
     parser.add_argument("--resume", type=Path)
     parser.add_argument("--jobs", type=Path)
     parser.add_argument("--labels", type=Path)
+    parser.add_argument("--passages", choices=["fragments","bullets"], default="fragments")
     parser.add_argument("--top-k", type=int, default=5)
     args = parser.parse_args()
     live = args.send_to_ollama
@@ -168,7 +169,8 @@ def main():
         r, jobs, cases = examples()
     with (httpx.Client(timeout=120) if live else nullcontext()) as client:
         result = evaluate(r, jobs, cases, ollama_embedder(client, url, MODEL) if live else mock_vectors,
-                          make_ollama_sender(url) if live else mock_reply, top_k=args.top_k)
+                          make_ollama_sender(url) if live else mock_reply, top_k=args.top_k,
+                          passages=args.passages)
     print(json.dumps(dict(mode="ollama" if live else "scripted_fixture",
                          dataset="custom" if args.labels else "synthetic", **result), indent=2))
     return int(bool(result["protocol_failures"] or result["false_credit"]))

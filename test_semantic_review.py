@@ -138,3 +138,12 @@ def test_cli_dry_run(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(sys, "argv", ["review", *map(str, paths[:3]), "--jobs", str(paths[3]), "--dry-run"])
     assert main() == 0
     assert json.loads(capsys.readouterr().out)["dry_run"]
+
+
+def test_summary_separates_model_abstentions_and_failed_calls():
+    r, comp, jd, hits = inputs(["Create user flows", "Write PRDs"])
+    out = review(r, comp, jd, hits, lambda _: reply(
+        decision(result="unknown", source_ids=[]), decision(id="R002", source_ids=["S999"])))
+    assert out["proposed_outcomes"] == {"unknown": 1}
+    assert out["status_counts"] == {"accepted":1,"invalid_citation":1}
+    assert out["unresolved_request_ids"] == ["R002"]

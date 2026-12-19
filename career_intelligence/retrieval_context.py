@@ -92,6 +92,14 @@ def replay_retrieval(resume: ResumeIntelligence, report: dict) -> dict:
             or report["blocks_indexed"] != len(blocks)
             or report.get("resume_sha256", digest) != digest):
         raise ValueError("Retrieval and resume differ")
+    mode = report.get("passages", "fragments")
+    if mode not in {"fragments", "bullets"}:
+        raise ValueError("Unknown passage mode")
+    if mode == "bullets":
+        lookup = {k: v for k, v in lookup.items() if contexts[k]["source_ids"][0] == k}
+    if (report.get("passages_indexed", len(lookup)) != len(lookup)
+            or type(report["top_k"]) is not int or report["top_k"] < 1):
+        raise ValueError("Bad index metadata")
     queries = []
     seen = set()
     for row in report["queries"]:
@@ -101,6 +109,8 @@ def replay_retrieval(resume: ResumeIntelligence, report: dict) -> dict:
         seen.add(query)
         updated = {"requirement": query}
         for method in ("lexical", "vector", "hybrid"):
+            if len(row[method]) > report["top_k"]:
+                raise ValueError("Ranking exceeds its declared size")
             ranking = []
             ids = set()
             for hit in row[method]:

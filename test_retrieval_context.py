@@ -80,3 +80,31 @@ def test_fingerprint_even_for_nonhits():
     result = retrieve(r, ["flows"], embed, top_k=1)
     with pytest.raises(ValueError):
         replay_retrieval(resume("- UX flows.\n- Changed."), result)
+
+
+def test_complete_bullets_are_embedded_once_and_keep_anchor():
+    r = resume("- Created\n\n  UX flows.\n- Wrote SQL.")
+    calls = []
+    def record(texts):
+        calls.append(texts)
+        return embed(texts)
+    report = retrieve(r, ["user flows"], record, passages="bullets")
+    assert calls[0] == ["search_document: - Created\n\n  UX flows.", "search_document: - Wrote SQL."]
+    assert report["blocks_indexed"] == 3 and report["passages_indexed"] == 2
+    assert replay_retrieval(r, report) == report
+    hit, = report["queries"][0]["lexical"]
+    assert hit["id"] == "S001" and hit["quote"] == "- Created"
+    assert hit["context"]["source_ids"] == ["S001","S002"]
+    assert [h["id"] for h in report["queries"][0]["hybrid"]] == ["S001","S003"]
+
+
+def test_replay_legacy_metadata_and_wrong_mode():
+    r = resume("- Created\n\n  UX flows.")
+    old = retrieve(r, ["flows"], embed)
+    for key in ("resume_sha256", "passages", "passages_indexed"):
+        del old[key]
+    assert replay_retrieval(r, old)["queries"] == old["queries"]
+    with pytest.raises(ValueError):
+        replay_retrieval(r, {**old, "passages":"bullets"})
+    with pytest.raises(ValueError):
+        replay_retrieval(r, {**old, "top_k":0})

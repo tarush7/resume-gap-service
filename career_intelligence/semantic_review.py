@@ -1,6 +1,7 @@
 """Review unresolved comparisons using retrieved résumé evidence, outside scoring."""
 
 import argparse
+from collections import Counter
 import json
 import os
 import re
@@ -194,8 +195,13 @@ def review(resume: ResumeIntelligence, comparison: dict, jd: str, retrieval: dic
     return dict(job_id=comparison["job_id"], resume_version=resume.resume_version,
                 resume_sha256=verified["resume_sha256"], method=method, model=MODEL,
                 prompt_version=PROMPT_VERSION, dry_run=send is None,
+                passages=verified.get("passages","fragments"),
+                embedding_model=verified.get("embedding_model"),
+                as_of=comparison.get("as_of"),
                 evidence_scope="retrieved_candidates_only", score_changed=False,
                 calls=len(attempts) if send is not None else 0, attempts=attempts,
+                status_counts=dict(Counter(r["status"] for r in rows)),
+                proposed_outcomes=dict(Counter(r["result"] for r in rows if r["status"] == "accepted")),
                 unresolved_request_ids=failed, reviews=rows)
 
 

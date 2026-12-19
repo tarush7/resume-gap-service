@@ -48,20 +48,28 @@ def _format_hit(block: IndexedSource, lexical: int, similarity: float) -> dict:
 
 def retrieve(
     resume: ResumeIntelligence, queries: list[str], embed: Embed, *, top_k: int = 5,
+    passages: str = 'fragments',
 ) -> dict:
     """Index source blocks once and search every supplied requirement."""
     if not queries or any(not query.strip() for query in queries) or top_k < 1:
         raise ValueError("Supply nonblank requirements and a positive top-k")
     blocks = resume_blocks(resume)
     contexts = build_contexts(resume, blocks)
-    passage_vectors = _embeddings(
-        embed, [f"search_document: {block.evidence.quote}" for block in blocks],
-    )
+    raw_count = len(blocks)
+    if passages == "bullets":
+        # Keep the anchor ID and original snippet. Rank each expanded span once.
+        blocks = tuple(b for b in blocks if contexts[b.source_id]["source_ids"][0] == b.source_id)
+        texts = [contexts[b.source_id]["evidence"]["quote"] for b in blocks]
+    elif passages == "fragments":
+        texts = [b.evidence.quote for b in blocks]
+    else:
+        raise ValueError("Choose fragments or bullets")
+    passage_vectors = _embeddings(embed, [f"search_document: {text}" for text in texts])
     queries = list(dict.fromkeys(query.strip() for query in queries))
     query_vectors = _embeddings(embed, [f"search_query: {query}" for query in queries])
     if len({len(v) for v in passage_vectors + query_vectors}) != 1:
         raise ValueError("Passage and query embedding dimensions differ")
-    passage_terms = [_terms(block.evidence.quote) for block in blocks]
+    passage_terms = [_terms(text) for text in texts]
     results = []
     for query, query_vector in zip(queries, query_vectors):
         terms = _terms(query)
@@ -85,7 +93,7 @@ def retrieve(
         results.append({"requirement": query, "lexical": hits(lexical),
                         "vector": hits(vector), "hybrid": hits(hybrid)})
     return {"resume_version": resume.resume_version, "resume_sha256": fingerprint(resume),
-            "blocks_indexed": len(blocks),
+            "blocks_indexed": raw_count, "passages": passages, "passages_indexed": len(blocks),
             "top_k": top_k, "queries": results}
 
 
@@ -102,6 +110,7 @@ def main() -> None:
     parser.add_argument("--query", action="append", default=[], help="Repeat per JD requirement")
     parser.add_argument("--comparison", type=Path, action="append", default=[],
                         help="Add requirements from an existing comparison report")
+    parser.add_argument("--passages", choices=["fragments", "bullets"])
     parser.add_argument("--top-k", type=int, default=5)
     parser.add_argument("--replay", type=Path, help="Rebuild contexts from saved rankings offline")
     parser.add_argument("--embedding-cache-dir", type=Path, help="Private directory for reusable vectors")
@@ -110,7 +119,7 @@ def main() -> None:
     if args.refresh_embeddings and not args.embedding_cache_dir:
         parser.error("Refresh requires --embedding-cache-dir")
     if args.replay:
-        if args.query or args.comparison or args.embedding_cache_dir:
+        if args.query or args.comparison or args.embedding_cache_dir or args.passages:
             parser.error("Replay uses only the saved queries")
         try:
             resume = ResumeIntelligence.model_validate_json(args.resume.read_bytes())
@@ -129,7 +138,8 @@ def main() -> None:
         with httpx.Client(timeout=120) as client:
             embed = ollama_embedder(client, base_url, MODEL, args.embedding_cache_dir,
                                     args.refresh_embeddings)
-            report = retrieve(resume, queries, embed, top_k=args.top_k)
+            report = retrieve(resume, queries, embed, top_k=args.top_k,
+                              passages=args.passages or 'fragments')
             if isinstance(embed, CachedEmbedder):
                 report["embedding_cache"] = {"hits": embed.hits, "misses": embed.misses}
     except httpx.HTTPStatusError as error:
