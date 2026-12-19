@@ -129,6 +129,7 @@ class BoundedRemediationTest(unittest.TestCase):
         self.assertTrue(ambiguous)
         self.assertEqual(values, {})
 
+    @unittest.skipUnless(SAVED.parent.exists(), "Private verification directory not supplied")
     def test_normalization_version_increment_and_raw_region_evidence(self):
         row = json.loads((SAVED / "real_indeed/input.json").read_text())
         result = normalize_job(row)
@@ -180,6 +181,7 @@ class BoundedRemediationTest(unittest.TestCase):
         self.assertEqual(len(registry), 2)
         self.assertNotEqual(registry[0].fields, registry[1].fields)
 
+    @unittest.skipUnless(SAVED.parent.exists(), "Private verification directory not supplied")
     def test_saved_linkedin_fits_with_full_jd_supplied_once(self):
         row = json.loads((SAVED / "real_linkedin/input.json").read_text())
         result, call = run_unknown(row)
@@ -328,6 +330,7 @@ class BoundedRemediationTest(unittest.TestCase):
         )
         self.assertNotIn("evidence", signal.model_dump())
 
+    @unittest.skipUnless(SAVED.parent.exists(), "Private verification directory not supplied")
     def test_saved_indeed_findings_are_not_identity_resolution(self):
         row = json.loads((SAVED / "real_indeed/input.json").read_text())
         result, _ = run_unknown(row)
@@ -337,6 +340,7 @@ class BoundedRemediationTest(unittest.TestCase):
         self.assertFalse(result.review_required)
         self.assertIn("city", result.diagnostics.deterministic_jd_fields)
 
+    @unittest.skipUnless(SAVED.parent.exists(), "Private verification directory not supplied")
     def test_saved_naukri_country_added_without_model_claim(self):
         row = json.loads((SAVED / "real_naukri/input.json").read_text())
         result, call = run_unknown(row)

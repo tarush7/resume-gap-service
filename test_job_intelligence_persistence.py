@@ -45,6 +45,8 @@ CONFIG = ExtractionConfiguration(ModelIdentity(name="qwen3.5:9b", digest=DIGEST)
 
 
 def load_case(name="01_linkedin_positive"):
+    if not SAVED.parent.exists():
+        raise unittest.SkipTest("Private verification directory not supplied")
     folder = SAVED / name
     row = json.loads((folder / "input.json").read_text())
     result = JobExtractionResult.model_validate_json(
