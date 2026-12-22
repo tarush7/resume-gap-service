@@ -5,7 +5,7 @@ from collections import Counter
 import json
 from pathlib import Path
 
-from .skill_fit import remove_experience_duplicates
+from .skill_fit import preserve_minimum_options, remove_experience_duplicates
 
 WEIGHTS = {"required": 2, "preferred": 1, "unspecified": 1}
 ASSESSED = {"met", "not_evidenced", "below_minimum"}
@@ -17,7 +17,10 @@ def score_fit(report: dict) -> dict:
     counts = Counter()
     required_gaps = []
     experience = report["experience_checks"]
-    skills = remove_experience_duplicates(report["skill_checks"], experience)
+    skills = [
+        preserve_minimum_options(check)
+        for check in remove_experience_duplicates(report["skill_checks"], experience)
+    ]
     for field, checks in (("skill_checks", skills), ("experience_checks", experience)):
         for check in checks:
             result = check["result"]

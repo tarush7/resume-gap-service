@@ -39,8 +39,8 @@ def test_valid_cited_review_no_mutation():
     def send(payload):
         assert payload["think"] is False
         content = json.loads(payload["messages"][1]["content"])
-        assert content["sources"] == {"S001": data[0].document.text}
-        assert content["items"][0]["allowed"] == ["S001"]
+        assert list(content) == ["items"]
+        assert content["items"][0]["sources"] == {"S001": data[0].document.text}
         assert "fit_score" not in str(payload)
         return reply(decision())
 
@@ -51,12 +51,17 @@ def test_valid_cited_review_no_mutation():
     assert data == original and not result["score_changed"]
 
 
+def keyed_reply(content):
+    return {**reply(), "message": {"content": content}}
+
+
 @pytest.mark.parametrize("response,status", [
     (None, "incomplete"), ({"done": False}, "incomplete"),
     ({"done": True, "done_reason": "length"}, "truncated"),
     ({"done": True, "done_reason": "stop", "message": {"content": "{"}}, "invalid_response"),
     (reply(decision(score=100)), "invalid_response"),
     (reply(decision(result="met")), "invalid_response"),
+    (reply(decision(explanation="x" * 801)), "invalid_response"),
     (reply(decision(id="R999")), "mismatched_decisions"),
     (reply(decision(), decision()), "mismatched_decisions"),
     (reply(decision(source_ids=["S999"])), "invalid_citation"),
@@ -64,12 +69,48 @@ def test_valid_cited_review_no_mutation():
     (reply(decision(result="partial", source_ids=[])), "invalid_citation"),
     (reply(decision(source_ids=["S001", "S001"])), "invalid_citation"),
     (reply(decision(result="not_evidenced")), "invalid_citation"),
+    (keyed_reply(json.dumps({"R001": decision(id="R002")})), "invalid_response"),
+    (keyed_reply(json.dumps({"R002": decision(id="R002")})), "invalid_response"),
+    (keyed_reply(json.dumps({"R001": decision(), "R002": decision(id="R002")})), "invalid_response"),
+    (keyed_reply(json.dumps({"R001": decision(), "decisions": [decision()]})), "invalid_response"),
+    (keyed_reply(json.dumps({"R001": decision(result="met")})), "invalid_response"),
+    (keyed_reply(json.dumps({"R001": decision(source_ids=["S999"])})), "invalid_citation"),
+    (keyed_reply(json.dumps({"R001": {}})), "invalid_response"),
+    (keyed_reply('{"R001":{}, "R001":' + json.dumps(decision()) + '}'), "invalid_response"),
+    (keyed_reply(json.dumps({"R001": "not_evidenced"})), "invalid_response"),
+    (keyed_reply(json.dumps({"R001": json.dumps("not_evidenced")})), "invalid_response"),
+    (keyed_reply(json.dumps({"R001": json.dumps(decision(id="R002"))})), "invalid_response"),
+    (keyed_reply(json.dumps({"R001": json.dumps(decision(source_ids=["S999"]))})), "invalid_citation"),
 ])
 def test_rejections(response, status):
     result = review(*inputs(), lambda _: response)
     assert result["unresolved_request_ids"] == ["R001"]
     row, = result["reviews"]
     assert row["status"] == status and row["result"] is None
+
+
+def test_keyed_reply_matches_same_batch():
+    first = decision()
+    first.pop("id")
+    second = decision(id="R002", result="not_evidenced", source_ids=[])
+    content = json.dumps({"R002": json.dumps(second), "R001": first})
+    report = review(*inputs(["Create user flows", "Write PRDs"]),
+                    lambda _: keyed_reply(f"```json\n{content}\n```"))
+    assert report["status_counts"] == {"accepted": 2}
+    assert report["proposed_outcomes"] == {"demonstrated": 1, "not_evidenced": 1}
+
+
+def test_explanation_over_old_limit_keeps_batch_valid():
+    names = ("Create user flows", "Build a prototype", "Define features", "Write PRDs")
+    long_explanation = "The passage supports part of the work. " * 11
+    assert 400 < len(long_explanation) <= 800
+    decisions = [
+        decision(id=f"R{number:03}", result="partial", explanation=long_explanation)
+        for number in range(1, 5)
+    ]
+    report = review(*inputs(names), lambda _: reply(*decisions))
+    assert report["status_counts"] == {"accepted": 4}
+    assert report["unresolved_request_ids"] == []
 
 
 def test_bounded_transport_failure():
@@ -127,6 +168,30 @@ def test_cross_item_citation_rejected():
         decision(source_ids=["S002"]), decision(id="R002", source_ids=["S002"])), method="lexical")
     assert out["unresolved_request_ids"] == ["R001"]
     assert out["reviews"][1]["status"] == "accepted"
+    assert out["calls"] == 2
+    assert out["attempts"][1]["ids"] == ["R001"]
+    assert out["attempts"][1]["status"] == "mismatched_decisions"
+    assert out["reviews"][0]["status"] == "invalid_citation"
+
+
+def test_cross_item_citation_retried_with_only_its_own_evidence():
+    r, comp, jd, hits = inputs(["SQL", "Rust"], "- Built SQL reports.\n- Used Rust.")
+
+    def send(payload):
+        items = json.loads(payload["messages"][1]["content"])["items"]
+        first = items[0]
+        assert first["id"] == "R001"
+        assert first["sources"] == {"S001": "- Built SQL reports."}
+        if len(items) == 2:
+            assert items[1]["sources"] == {"S002": "- Used Rust."}
+            return reply(decision(source_ids=["S002"]), decision(id="R002", source_ids=["S002"]))
+        return reply(decision(source_ids=["S001"]))
+
+    out = review(r, comp, jd, hits, send, method="lexical")
+    assert out["calls"] == 2
+    assert out["attempts"][1]["retry_reason"] == "invalid_citation"
+    assert out["status_counts"] == {"accepted": 2}
+    assert [row["cited_ids"] for row in out["reviews"]] == [["S001"], ["S002"]]
 
 
 def test_cli_dry_run(tmp_path, monkeypatch, capsys):

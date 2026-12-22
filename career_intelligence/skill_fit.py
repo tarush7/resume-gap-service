@@ -17,6 +17,16 @@ DURATION_AS_SKILL = re.compile(
     r"\s*(?:years?|months?))(?:\s+of)?\s+(?:relevant\s+)?experience",
     re.IGNORECASE,
 )
+COUNT_WORDS = {
+    "one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
+    "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
+}
+MINIMUM_OPTIONS = re.compile(
+    r"\bat\s+least\s+(?P<count>[0-9]{1,3}|" + "|".join(COUNT_WORDS)
+    + r")\s*(?::\s*|\bof\b\s*(?:(?:the following|these(?: skills)?)\b\s*)?:?\s*)",
+    re.IGNORECASE,
+)
+OPTION_SEPARATOR = re.compile(r"\s*,\s*(?:(?:and|or)\s+)?|\s+(?:and|or)\s+", re.I)
 
 
 def skill_key(name: str) -> str:
@@ -31,6 +41,41 @@ def skill_mentioned(name: str, quote: str) -> bool:
     names = {key, *(alias for alias, canonical in ALIASES.items() if canonical == key)}
     text = " ".join(quote.casefold().split())
     return any(re.search(rf"(?<![\w+#]){re.escape(term)}(?![\w+#])", text) for term in names)
+
+
+def preserve_minimum_options(check: dict) -> dict:
+    """Apply an explicit option count only to a verified complete skill list."""
+    quote = check.get("job_evidence", {}).get("quote", "")
+    matches = list(MINIMUM_OPTIONS.finditer(quote))
+    if not matches:
+        return check
+
+    match = matches[0]
+    raw_count = match["count"].lower()
+    minimum = int(raw_count) if raw_count.isdecimal() else COUNT_WORDS[raw_count]
+    names = [skill_key(item["name"]) for item in check["skills"]]
+    options = [skill_key(name) for name in OPTION_SEPARATOR.split(quote[match.end():].strip().rstrip("."))]
+    result = {**check, "relation": "any_of", "minimum_required": minimum}
+    if (
+        len(matches) != 1 or "" in options or len(set(options)) != len(options)
+        or sorted(names) != sorted(options) or not 1 <= minimum <= len(options)
+        or check.get("reason") == "illustrative_skill_list"
+    ):
+        return {**result, "result": "review",
+                "reason": check.get("reason") or "unverified_minimum_options"}
+
+    outcomes = [item["result"] for item in check["skills"]]
+    met = outcomes.count("met")
+    if met >= minimum:
+        status = "met"
+    elif len(outcomes) - outcomes.count("not_evidenced") < minimum:
+        status = "not_evidenced"
+    elif "review" in outcomes:
+        status = "review"
+    else:
+        status = "unknown"
+    result.update(result=status, option_count=len(options))
+    return result
 
 
 def _evidence_key(evidence: dict) -> tuple:
@@ -75,7 +120,7 @@ def remove_experience_duplicates(skill_checks: list[dict], experience_checks: li
             result = "not_evidenced"
         else:
             result = "met"
-        kept.append({**check, "skills": items, "result": result})
+        kept.append(preserve_minimum_options({**check, "skills": items, "result": result}))
     return kept
 
 
@@ -119,9 +164,9 @@ def evaluate_skills(run: ExtractionRun, resume: ResumeIntelligence) -> list[dict
                 status = "unknown"
             else:
                 status = "not_evidenced"
-            checks.append({
+            checks.append(preserve_minimum_options({
                 "level": group.level, "relation": group.relation, "result": status,
                 **({"reason": "illustrative_skill_list"} if illustrative else {}),
                 "skills": items, "job_evidence": evidence.model_dump(),
-            })
+            }))
     return checks

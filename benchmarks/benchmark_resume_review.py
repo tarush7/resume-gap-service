@@ -80,7 +80,7 @@ def mock_reply(payload):
         verdict = {"Write PRDs": "partial", "Build the billing service": "review",
                    "Passion for technology": "unknown", "Design wireframes": "not_evidenced",
                    "Administer Kubernetes": "not_evidenced"}.get(n, "demonstrated")
-        ids = item["allowed"][:1] if verdict in {"partial", "demonstrated"} else []
+        ids = list(item["sources"])[:1] if verdict in {"partial", "demonstrated"} else []
         decisions.append(dict(id=item["id"], result=verdict, source_ids=ids,
                               explanation="Scripted example."))
     return dict(done=True, done_reason="stop", message={"content": json.dumps(dict(decisions=decisions))})

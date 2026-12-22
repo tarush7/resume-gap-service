@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$title · Ascend</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f7f5;
+      --white: #fff;
+      --ink: #192622;
+      --muted: #52615a;
+      --rule: #dfe5df;
+      --green: #174c3a;
+      --wash: #eef4ef;
+      --focus: #347957;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      font: 15px/1.6 system-ui, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    main { max-width: 1140px; padding: 44px 28px 64px; margin: auto; }
+    header { border-top: 4px solid var(--green); padding: 24px 0 22px; }
+    .brand { color: var(--green); font-weight: 740; font-size: 14px; letter-spacing: .03em; }
+    h1 { font-size: clamp(32px, 5vw, 54px); line-height: 1.12; letter-spacing: -.045em; margin: 10px 0; }
+    h2 { font-size: 23px; letter-spacing: -.02em; margin: 0; }
+    h3 { font-size: 15px; margin: 0 0 8px; }
+    p { margin: 0; }
+    .muted { color: var(--muted); }
+    .metadata { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 16px 0 0; font-size: 13px; color: var(--muted); }
+    code { font-size: .95em; overflow-wrap: anywhere; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(126px, 1fr));
+      gap: 1px;
+      margin: 0 0 34px;
+      padding: 1px;
+      background: var(--rule);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .stats:empty { display: none; }
+    .stats div { background: var(--white); padding: 14px 16px; }
+    .stats dt { font-size: 13px; color: var(--muted); }
+    .stats dd { margin: 0; font-weight: 700; font-size: 24px; font-variant-numeric: tabular-nums; }
+    .toolbar { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 12px; }
+    label { display: grid; gap: 3px; font-size: 13px; font-weight: 650; }
+    input, select {
+      padding: 8px 10px;
+      font: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      background: var(--white);
+      border: 1px solid #aebbb2;
+      border-radius: 6px;
+      min-height: 40px;
+    }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+    #count, #empty { margin: 8px 0; font-size: 13px; color: var(--muted); }
+    .checks { display: grid; gap: 8px; }
+    .check { background: var(--white); border: 1px solid var(--rule); border-radius: 8px; }
+    .check > summary {
+      list-style: none;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto auto;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+    .check > summary::-webkit-details-marker { display: none; }
+    .check > summary:hover, .check[open] > summary { background: var(--wash); }
+    .check > summary::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border: solid var(--muted);
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+    .check[open] > summary::after { transform: rotate(225deg); }
+    .check-id, .source-id { font: 12px ui-monospace, monospace; color: var(--muted); }
+    .check-title { font-weight: 650; overflow-wrap: anywhere; }
+    .badge { padding: 3px 8px; border-radius: 5px; background: #eef0ee; font-size: 12px; font-weight: 650; }
+    .badge.demonstrated { background: #e2f3e9; color: #14513d; }
+    .badge.partial { background: #fbf0d7; color: #6e4808; }
+    .badge.not_evidenced, .badge.unresolved { background: #fae9e6; color: #7f372c; }
+    .check-body { padding: 16px; border-top: 1px solid var(--rule); }
+    .explanation { margin-bottom: 14px; }
+    .evidence-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+    .evidence-grid section { padding: 14px; background: var(--paper); border-radius: 6px; }
+    .passage + .passage { margin-top: 12px; }
+    blockquote {
+      margin: 0;
+      padding-left: 10px;
+      border-left: 2px solid #a8b9ac;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-size: 14px;
+    }
+    .additional { margin-top: 12px; }
+    .additional summary { cursor: pointer; color: var(--green); font-size: 13px; margin-bottom: 8px; }
+    @media (max-width: 620px) {
+      main { padding: 24px 14px 44px; }
+      .check > summary { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; padding: 11px; }
+      .badge { grid-column: 2; justify-self: start; }
+      .check > summary::after { grid-column: 3; grid-row: 1 / span 2; }
+      .evidence-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand">Ascend</div>
+      <h1>$title</h1>
+      <p class="muted">AI verdicts are advisory. Open a requirement to compare its job text with the résumé passages.</p>
+      <div class="metadata">
+        <span>Job <code>$job_id</code></span>
+        <span>Résumé <code>$resume_version</code></span>
+        <span>Prompt <code>$prompt_version</code></span>
+      </div>
+    </header>
+    <dl class="stats" aria-label="Checks by outcome">$stats</dl>
+    <section aria-labelledby="requirements">
+      <div class="toolbar">
+        <h2 id="requirements">Requirements</h2>
+        <div class="filters" id="filters" hidden>
+          <label>Search requirements<input id="search" type="search" autocomplete="off"></label>
+          <label>Outcome<select id="outcome"><option value="">All outcomes</option>$filters</select></label>
+        </div>
+      </div>
+      <p id="count" role="status">$total checks</p>
+      <p id="empty" $empty_hidden>No checks to display.</p>
+      <div class="checks">$cards</div>
+    </section>
+  </main>
+  <script>
+    const cards = [...document.querySelectorAll('.check')];
+    const search = document.getElementById('search');
+    const outcome = document.getElementById('outcome');
+    const count = document.getElementById('count');
+    const empty = document.getElementById('empty');
+    document.getElementById('filters').hidden = false;
+    function filterChecks() {
+      const query = search.value.trim().toLocaleLowerCase();
+      let visible = 0;
+      for (const card of cards) {
+        const heading = card.querySelector('summary').textContent.toLocaleLowerCase();
+        const matches = (!outcome.value || card.dataset.outcome === outcome.value) && heading.includes(query);
+        card.hidden = !matches;
+        if (matches) visible += 1;
+      }
+      count.textContent = visible + ' of ' + cards.length + ' checks';
+      empty.hidden = visible !== 0;
+    }
+    search.addEventListener('input', filterChecks);
+    outcome.addEventListener('change', filterChecks);
+  </script>
+</body>
+</html>
