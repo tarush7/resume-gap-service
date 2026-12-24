@@ -1,0 +1,511 @@
+{
+  "asOf": "2026-12-18",
+  "evaluationResumeId": "ai",
+  "defaultSkillId": "llm-evaluation",
+  "resumes": [
+    {
+      "id": "ai",
+      "name": "AI engineering"
+    },
+    {
+      "id": "backend",
+      "name": "Backend engineering"
+    }
+  ],
+  "locations": [
+    "Pune",
+    "Remote",
+    "Bengaluru",
+    "Hyderabad"
+  ],
+  "sources": [
+    "LinkedIn",
+    "Indeed",
+    "Naukri"
+  ],
+  "skills": [
+    {
+      "id": "python",
+      "name": "Python",
+      "need": "Build maintainable services and data workflows in Python.",
+      "next": "Point to a tested ingestion service and describe the failures it handles.",
+      "evidence": {
+        "ai": {
+          "level": "Found",
+          "proof": "Built Python services for job discovery and transaction extraction."
+        },
+        "backend": {
+          "level": "Found",
+          "proof": "Built Python services for job discovery and transaction extraction."
+        }
+      }
+    },
+    {
+      "id": "sql",
+      "name": "SQL",
+      "need": "Write efficient queries for analytical and operational data.",
+      "next": "Explain the query plan and indexing strategy for a slow report.",
+      "evidence": {
+        "ai": {
+          "level": "Found",
+          "proof": "Built PostgreSQL functions and reporting views."
+        },
+        "backend": {
+          "level": "Found",
+          "proof": "Built PostgreSQL functions and reporting views."
+        }
+      }
+    },
+    {
+      "id": "fastapi",
+      "name": "FastAPI",
+      "need": "Design typed APIs for model inference and data processing.",
+      "next": "Describe the request schema and one validation failure.",
+      "evidence": {
+        "ai": {
+          "level": "Found",
+          "proof": "Exposed extraction and comparison through FastAPI endpoints."
+        },
+        "backend": {
+          "level": "Found",
+          "proof": "Exposed extraction and comparison through FastAPI endpoints."
+        }
+      }
+    },
+    {
+      "id": "llm-evaluation",
+      "name": "LLM evaluation",
+      "need": "Measure output quality against a labeled dataset.",
+      "next": "Build a small labeled benchmark and compare two model versions on field accuracy.",
+      "evidence": {
+        "ai": {
+          "level": "Partial",
+          "proof": "Checked selected model outputs, with limited detail on evaluation metrics."
+        },
+        "backend": {
+          "level": "No evidence",
+          "proof": ""
+        }
+      }
+    },
+    {
+      "id": "docker",
+      "name": "Docker",
+      "need": "Package reproducible development and deployment environments.",
+      "next": "Containerize a FastAPI service and document the health check and startup steps.",
+      "evidence": {
+        "ai": {
+          "level": "No evidence",
+          "proof": ""
+        },
+        "backend": {
+          "level": "Partial",
+          "proof": "Tested an existing container locally."
+        }
+      }
+    },
+    {
+      "id": "rag",
+      "name": "RAG",
+      "need": "Retrieve relevant passages and ground answers in those passages.",
+      "next": "Build a retrieval demo and measure recall on a small set of queries.",
+      "evidence": {
+        "ai": {
+          "level": "Partial",
+          "proof": "Used embeddings for classification. Retrieval quality and grounded answers need evidence."
+        },
+        "backend": {
+          "level": "No evidence",
+          "proof": ""
+        }
+      }
+    },
+    {
+      "id": "postgresql",
+      "name": "PostgreSQL",
+      "need": "Model relational data and optimize database access.",
+      "next": "Show how a unique constraint protects an ingestion workflow.",
+      "evidence": {
+        "ai": {
+          "level": "Found",
+          "proof": "Designed relational tables and expense views in PostgreSQL."
+        },
+        "backend": {
+          "level": "Found",
+          "proof": "Designed relational tables and expense views in PostgreSQL."
+        }
+      }
+    },
+    {
+      "id": "aws",
+      "name": "AWS",
+      "need": "Deploy services with access controls, logs and health checks.",
+      "next": "Document a small cloud deployment with a rollback plan.",
+      "evidence": {
+        "ai": {
+          "level": "No evidence",
+          "proof": ""
+        },
+        "backend": {
+          "level": "No evidence",
+          "proof": ""
+        }
+      }
+    },
+    {
+      "id": "ci-cd",
+      "name": "CI/CD",
+      "need": "Automate testing, packaging and release checks.",
+      "next": "Set up a pipeline that runs API tests and builds a deployable image.",
+      "evidence": {
+        "ai": {
+          "level": "No evidence",
+          "proof": ""
+        },
+        "backend": {
+          "level": "Partial",
+          "proof": "Ran automated tests locally. Release automation needs evidence."
+        }
+      }
+    },
+    {
+      "id": "embeddings",
+      "name": "Embeddings",
+      "need": "Use vector similarity to group or retrieve relevant text.",
+      "next": "Show a retrieval example with a precision and recall tradeoff.",
+      "evidence": {
+        "ai": {
+          "level": "Found",
+          "proof": "Used embeddings to classify bank alerts by similarity."
+        },
+        "backend": {
+          "level": "Partial",
+          "proof": "Used embeddings to classify bank alerts by similarity."
+        }
+      }
+    },
+    {
+      "id": "ollama",
+      "name": "Ollama",
+      "need": "Run language models locally and tune inference settings.",
+      "next": "Compare output quality and latency at two context lengths.",
+      "evidence": {
+        "ai": {
+          "level": "Found",
+          "proof": "Integrated local Qwen models into a parsing workflow via Ollama."
+        },
+        "backend": {
+          "level": "No evidence",
+          "proof": ""
+        }
+      }
+    },
+    {
+      "id": "elasticsearch",
+      "name": "Elasticsearch",
+      "need": "Index structured records and build search queries.",
+      "next": "Demonstrate a mapping, ingestion test and query over a synthetic dataset.",
+      "evidence": {
+        "ai": {
+          "level": "Partial",
+          "proof": "Worked on PostgreSQL to Elasticsearch ingestion."
+        },
+        "backend": {
+          "level": "Found",
+          "proof": "Worked on PostgreSQL to Elasticsearch ingestion."
+        }
+      }
+    }
+  ],
+  "reviews": {
+    "1": "Shortlisted",
+    "5": "Shortlisted",
+    "16": "Passed",
+    "17": "Passed",
+    "25": "Shortlisted",
+    "29": "Shortlisted",
+    "33": "Shortlisted",
+    "46": "Shortlisted",
+    "49": "Shortlisted",
+    "65": "Passed",
+    "67": "Shortlisted",
+    "78": "Shortlisted",
+    "86": "Shortlisted",
+    "89": "Passed",
+    "95": "Passed",
+    "97": "Passed",
+    "98": "Passed",
+    "101": "Shortlisted",
+    "102": "Shortlisted",
+    "103": "Passed",
+    "113": "Passed",
+    "115": "Passed",
+    "116": "Passed",
+    "120": "Shortlisted",
+    "121": "Shortlisted",
+    "127": "Shortlisted",
+    "135": "Shortlisted",
+    "136": "Shortlisted",
+    "144": "Passed",
+    "153": "Shortlisted",
+    "154": "Passed",
+    "159": "Shortlisted",
+    "168": "Passed",
+    "180": "Shortlisted",
+    "184": "Shortlisted",
+    "187": "Passed",
+    "189": "Passed",
+    "190": "Shortlisted",
+    "198": "Shortlisted",
+    "210": "Shortlisted",
+    "213": "Passed",
+    "214": "Passed",
+    "223": "Shortlisted",
+    "224": "Shortlisted"
+  },
+  "jobs": [
+    {"id":"0","company":"Orbit Labs","logo":0,"title":"AI Engineer","focus":"Build an assistant that turns long documents into structured answers.","city":"Pune","source":"LinkedIn","score":96,"discoveredOn":"2026-12-18","tier":"Strong fit","skillIds":["python","sql","fastapi","llm-evaluation","embeddings","ollama"]},
+    {"id":"1","company":"Layerform","logo":1,"title":"Applied AI Engineer","focus":"Develop an extraction service for financial operations.","city":"Remote","source":"Indeed","score":94,"discoveredOn":"2026-12-18","tier":"Strong fit","skillIds":["python","sql","fastapi"]},
+    {"id":"2","company":"Prism AI","logo":2,"title":"LLM Engineer","focus":"Design and test an internal language model gateway.","city":"Bengaluru","source":"Naukri","score":92,"discoveredOn":"2026-12-18","tier":"Strong fit","skillIds":["python","sql","rag","aws","ollama"]},
+    {"id":"3","company":"NimbleStack","logo":3,"title":"AI Platform Engineer","focus":"Make model deployments observable and repeatable.","city":"Hyderabad","source":"LinkedIn","score":91,"discoveredOn":"2026-12-18","tier":"Strong fit","skillIds":["python","sql","aws","ci-cd"]},
+    {"id":"4","company":"Helix Data","logo":4,"title":"Machine Learning Engineer","focus":"Improve the quality of a recommendation pipeline.","city":"Pune","source":"Indeed","score":89,"discoveredOn":"2026-12-18","tier":"Strong fit","skillIds":["python","sql","docker","rag","ci-cd","ollama"]},
+    {"id":"5","company":"Signal Works","logo":5,"title":"GenAI Developer","focus":"Develop a document search experience with grounded answers.","city":"Remote","source":"Naukri","score":84,"discoveredOn":"2026-12-18","tier":"Strong fit","skillIds":["python","sql","llm-evaluation"]},
+    {"id":"6","company":"Pinecone Bay","logo":0,"title":"AI Automation Engineer","focus":"Automate review queues for operational teams.","city":"Remote","source":"LinkedIn","score":89,"discoveredOn":"2026-12-18","tier":"Strong fit","skillIds":["python","sql","ci-cd"]},
+    {"id":"7","company":"Raster Cloud","logo":1,"title":"AI Solutions Engineer","focus":"Connect enterprise data with a conversational interface.","city":"Hyderabad","source":"Indeed","score":48,"discoveredOn":"2026-12-18","tier":"Low fit","skillIds":["python","sql","llm-evaluation"]},
+    {"id":"8","company":"Halftone","logo":2,"title":"NLP Engineer","focus":"Classify and route incoming support requests.","city":"Pune","source":"Naukri","score":64,"discoveredOn":"2026-12-18","tier":"Low fit","skillIds":["python","fastapi","docker","rag"]},
+    {"id":"9","company":"Vertex Loop","logo":3,"title":"AI Backend Engineer","focus":"Build APIs for asynchronous model workflows.","city":"Remote","source":"LinkedIn","score":50,"discoveredOn":"2026-12-18","tier":"Low fit","skillIds":["python","fastapi","llm-evaluation","docker","postgresql","embeddings"]},
+    {"id":"10","company":"Brightwell","logo":4,"title":"ML Infrastructure Engineer","focus":"Improve inference reliability and deployment speed.","city":"Remote","source":"Indeed","score":47,"discoveredOn":"2026-12-18","tier":"Low fit","skillIds":["python","sql","fastapi","llm-evaluation","postgresql","ci-cd"]},
+    {"id":"11","company":"Fluxbase","logo":5,"title":"AI Integration Engineer","focus":"Connect model outputs with existing business systems.","city":"Pune","source":"Naukri","score":74,"discoveredOn":"2026-12-18","tier":"Possible fit","skillIds":["python"]},
+    {"id":"12","company":"Lumen Systems","logo":0,"title":"AI Product Engineer","focus":"Build and evaluate an AI writing assistant.","city":"Pune","source":"LinkedIn","score":72,"discoveredOn":"2026-12-18","tier":"Possible fit","skillIds":["sql","postgresql","ollama"]},
+    {"id":"13","company":"Fieldstone","logo":1,"title":"AI Engineer","focus":"Build an assistant that turns long documents into structured answers.","city":"Pune","source":"Indeed","score":54,"discoveredOn":"2026-12-18","tier":"Low fit","skillIds":["python","sql","fastapi","llm-evaluation","postgresql","aws","ci-cd"]},
+    {"id":"14","company":"Parallax","logo":2,"title":"Applied AI Engineer","focus":"Develop an extraction service for financial operations.","city":"Bengaluru","source":"Naukri","score":null,"discoveredOn":"2026-12-18","tier":"Pending","skillIds":["python","llm-evaluation","docker"]},
+    {"id":"15","company":"Mintwave","logo":3,"title":"LLM Engineer","focus":"Design and test an internal language model gateway.","city":"Bengaluru","source":"LinkedIn","score":82,"discoveredOn":"2026-12-17","tier":"Strong fit","skillIds":["python","sql","fastapi","rag","postgresql","elasticsearch"]},
+    {"id":"16","company":"Sundial","logo":4,"title":"AI Platform Engineer","focus":"Make model deployments observable and repeatable.","city":"Hyderabad","source":"Indeed","score":88,"discoveredOn":"2026-12-17","tier":"Strong fit","skillIds":["python","sql","llm-evaluation","docker"]},
+    {"id":"17","company":"Monograph","logo":5,"title":"Machine Learning Engineer","focus":"Improve the quality of a recommendation pipeline.","city":"Remote","source":"Naukri","score":81,"discoveredOn":"2026-12-17","tier":"Strong fit","skillIds":["python","sql","fastapi","postgresql","ollama"]},
+    {"id":"18","company":"Deep Harbor","logo":0,"title":"GenAI Developer","focus":"Develop a document search experience with grounded answers.","city":"Bengaluru","source":"LinkedIn","score":79,"discoveredOn":"2026-12-17","tier":"Possible fit","skillIds":["python","sql","fastapi","aws","elasticsearch"]},
+    {"id":"19","company":"Relay Labs","logo":1,"title":"AI Automation Engineer","focus":"Automate review queues for operational teams.","city":"Bengaluru","source":"Indeed","score":47,"discoveredOn":"2026-12-17","tier":"Low fit","skillIds":["python","docker","embeddings"]},
+    {"id":"20","company":"Cobalt","logo":2,"title":"AI Solutions Engineer","focus":"Connect enterprise data with a conversational interface.","city":"Hyderabad","source":"Naukri","score":79,"discoveredOn":"2026-12-17","tier":"Possible fit","skillIds":["python","sql","fastapi","llm-evaluation","aws"]},
+    {"id":"21","company":"Crescent","logo":3,"title":"NLP Engineer","focus":"Classify and route incoming support requests.","city":"Bengaluru","source":"LinkedIn","score":54,"discoveredOn":"2026-12-17","tier":"Low fit","skillIds":["python","docker","rag"]},
+    {"id":"22","company":"Pixelshift","logo":4,"title":"AI Backend Engineer","focus":"Build APIs for asynchronous model workflows.","city":"Remote","source":"Indeed","score":56,"discoveredOn":"2026-12-17","tier":"Low fit","skillIds":["sql","llm-evaluation","rag","postgresql","embeddings","ollama"]},
+    {"id":"23","company":"Fable Systems","logo":5,"title":"ML Infrastructure Engineer","focus":"Improve inference reliability and deployment speed.","city":"Pune","source":"Naukri","score":79,"discoveredOn":"2026-12-17","tier":"Possible fit","skillIds":["python","fastapi","llm-evaluation","docker","embeddings"]},
+    {"id":"24","company":"Tandem","logo":0,"title":"AI Integration Engineer","focus":"Connect model outputs with existing business systems.","city":"Bengaluru","source":"LinkedIn","score":null,"discoveredOn":"2026-12-17","tier":"Pending","skillIds":["python","fastapi","llm-evaluation","aws"]},
+    {"id":"25","company":"Zeno","logo":1,"title":"AI Product Engineer","focus":"Build and evaluate an AI writing assistant.","city":"Remote","source":"Indeed","score":81,"discoveredOn":"2026-12-16","tier":"Strong fit","skillIds":["sql","fastapi","docker","rag","embeddings"]},
+    {"id":"26","company":"Oriel","logo":2,"title":"AI Engineer","focus":"Build an assistant that turns long documents into structured answers.","city":"Remote","source":"Naukri","score":88,"discoveredOn":"2026-12-16","tier":"Strong fit","skillIds":["python","sql","rag","postgresql","ci-cd","ollama"]},
+    {"id":"27","company":"Vector Labs","logo":3,"title":"Applied AI Engineer","focus":"Develop an extraction service for financial operations.","city":"Remote","source":"LinkedIn","score":83,"discoveredOn":"2026-12-16","tier":"Strong fit","skillIds":["python","sql","postgresql"]},
+    {"id":"28","company":"Coralstack","logo":4,"title":"LLM Engineer","focus":"Design and test an internal language model gateway.","city":"Pune","source":"Indeed","score":86,"discoveredOn":"2026-12-16","tier":"Strong fit","skillIds":["python","sql","fastapi","embeddings","ollama"]},
+    {"id":"29","company":"Indigo AI","logo":5,"title":"AI Platform Engineer","focus":"Make model deployments observable and repeatable.","city":"Hyderabad","source":"Naukri","score":85,"discoveredOn":"2026-12-16","tier":"Strong fit","skillIds":["python","fastapi","llm-evaluation","rag","postgresql","ci-cd"]},
+    {"id":"30","company":"Kiteworks","logo":0,"title":"Machine Learning Engineer","focus":"Improve the quality of a recommendation pipeline.","city":"Bengaluru","source":"LinkedIn","score":90,"discoveredOn":"2026-12-16","tier":"Strong fit","skillIds":["python","sql","llm-evaluation","docker","aws"]},
+    {"id":"31","company":"Gridline","logo":1,"title":"GenAI Developer","focus":"Develop a document search experience with grounded answers.","city":"Pune","source":"Indeed","score":87,"discoveredOn":"2026-12-16","tier":"Strong fit","skillIds":["python","sql","fastapi","docker"]},
+    {"id":"32","company":"Altair Labs","logo":2,"title":"AI Automation Engineer","focus":"Automate review queues for operational teams.","city":"Remote","source":"Naukri","score":80,"discoveredOn":"2026-12-16","tier":"Strong fit","skillIds":["sql","postgresql","elasticsearch"]},
+    {"id":"33","company":"Pillar","logo":3,"title":"AI Solutions Engineer","focus":"Connect enterprise data with a conversational interface.","city":"Remote","source":"LinkedIn","score":59,"discoveredOn":"2026-12-16","tier":"Low fit","skillIds":["python","sql","postgresql","ollama"]},
+    {"id":"34","company":"Radian","logo":4,"title":"NLP Engineer","focus":"Classify and route incoming support requests.","city":"Bengaluru","source":"Indeed","score":55,"discoveredOn":"2026-12-16","tier":"Low fit","skillIds":["python","fastapi","rag","ci-cd","ollama","elasticsearch"]},
+    {"id":"35","company":"Lattice Bay","logo":5,"title":"AI Backend Engineer","focus":"Build APIs for asynchronous model workflows.","city":"Pune","source":"Naukri","score":74,"discoveredOn":"2026-12-16","tier":"Possible fit","skillIds":["python","sql","fastapi","rag","aws"]},
+    {"id":"36","company":"Basis Systems","logo":0,"title":"ML Infrastructure Engineer","focus":"Improve inference reliability and deployment speed.","city":"Remote","source":"LinkedIn","score":75,"discoveredOn":"2026-12-16","tier":"Possible fit","skillIds":["python","sql","llm-evaluation","docker","rag","aws"]},
+    {"id":"37","company":"Orbit Labs","logo":0,"title":"AI Integration Engineer","focus":"Connect model outputs with existing business systems.","city":"Pune","source":"Indeed","score":70,"discoveredOn":"2026-12-16","tier":"Possible fit","skillIds":["python","sql","fastapi","llm-evaluation","ci-cd","embeddings"]},
+    {"id":"38","company":"Layerform","logo":1,"title":"AI Product Engineer","focus":"Build and evaluate an AI writing assistant.","city":"Hyderabad","source":"Naukri","score":75,"discoveredOn":"2026-12-16","tier":"Possible fit","skillIds":["python","sql","fastapi","docker","ci-cd"]},
+    {"id":"39","company":"Prism AI","logo":2,"title":"AI Engineer","focus":"Build an assistant that turns long documents into structured answers.","city":"Hyderabad","source":"LinkedIn","score":77,"discoveredOn":"2026-12-16","tier":"Possible fit","skillIds":["python","docker"]},
+    {"id":"40","company":"NimbleStack","logo":3,"title":"Applied AI Engineer","focus":"Develop an extraction service for financial operations.","city":"Remote","source":"Indeed","score":55,"discoveredOn":"2026-12-16","tier":"Low fit","skillIds":["python","sql","fastapi","rag","postgresql","aws","ollama"]},
+    {"id":"41","company":"Helix Data","logo":4,"title":"LLM Engineer","focus":"Design and test an internal language model gateway.","city":"Pune","source":"Naukri","score":null,"discoveredOn":"2026-12-16","tier":"Pending","skillIds":["python","sql","fastapi","docker"]},
+    {"id":"42","company":"Signal Works","logo":5,"title":"AI Platform Engineer","focus":"Make model deployments observable and repeatable.","city":"Remote","source":"LinkedIn","score":83,"discoveredOn":"2026-12-15","tier":"Strong fit","skillIds":["python","sql","llm-evaluation","docker","postgresql"]},
+    {"id":"43","company":"Pinecone Bay","logo":0,"title":"Machine Learning Engineer","focus":"Improve the quality of a recommendation pipeline.","city":"Pune","source":"Indeed","score":82,"discoveredOn":"2026-12-15","tier":"Strong fit","skillIds":["python","sql","fastapi"]},
+    {"id":"44","company":"Raster Cloud","logo":1,"title":"GenAI Developer","focus":"Develop a document search experience with grounded answers.","city":"Hyderabad","source":"Naukri","score":85,"discoveredOn":"2026-12-15","tier":"Strong fit","skillIds":["python","sql","fastapi","docker","rag","postgresql"]},
+    {"id":"45","company":"Halftone","logo":2,"title":"AI Automation Engineer","focus":"Automate review queues for operational teams.","city":"Hyderabad","source":"LinkedIn","score":90,"discoveredOn":"2026-12-15","tier":"Strong fit","skillIds":["python","fastapi","llm-evaluation","docker","postgresql"]},
+    {"id":"46","company":"Vertex Loop","logo":3,"title":"AI Solutions Engineer","focus":"Connect enterprise data with a conversational interface.","city":"Hyderabad","source":"Indeed","score":80,"discoveredOn":"2026-12-15","tier":"Strong fit","skillIds":["python","sql","fastapi","elasticsearch"]},
+    {"id":"47","company":"Brightwell","logo":4,"title":"NLP Engineer","focus":"Classify and route incoming support requests.","city":"Remote","source":"Naukri","score":64,"discoveredOn":"2026-12-15","tier":"Low fit","skillIds":["python","fastapi","llm-evaluation","rag","embeddings"]},
+    {"id":"48","company":"Fluxbase","logo":5,"title":"AI Backend Engineer","focus":"Build APIs for asynchronous model workflows.","city":"Bengaluru","source":"LinkedIn","score":68,"discoveredOn":"2026-12-15","tier":"Possible fit","skillIds":["python","sql","rag","aws"]},
+    {"id":"49","company":"Lumen Systems","logo":0,"title":"ML Infrastructure Engineer","focus":"Improve inference reliability and deployment speed.","city":"Bengaluru","source":"Indeed","score":59,"discoveredOn":"2026-12-15","tier":"Low fit","skillIds":["python","sql","fastapi"]},
+    {"id":"50","company":"Fieldstone","logo":1,"title":"AI Integration Engineer","focus":"Connect model outputs with existing business systems.","city":"Bengaluru","source":"Naukri","score":72,"discoveredOn":"2026-12-15","tier":"Possible fit","skillIds":["python","sql","llm-evaluation","postgresql"]},
+    {"id":"51","company":"Parallax","logo":2,"title":"AI Product Engineer","focus":"Build and evaluate an AI writing assistant.","city":"Pune","source":"LinkedIn","score":53,"discoveredOn":"2026-12-15","tier":"Low fit","skillIds":["python","sql","fastapi","llm-evaluation","docker","aws"]},
+    {"id":"52","company":"Mintwave","logo":3,"title":"AI Engineer","focus":"Build an assistant that turns long documents into structured answers.","city":"Pune","source":"Indeed","score":70,"discoveredOn":"2026-12-15","tier":"Possible fit","skillIds":["python","sql","rag","ci-cd","ollama"]},
+    {"id":"53","company":"Sundial","logo":4,"title":"Applied AI Engineer","focus":"Develop an extraction service for financial operations.","city":"Hyderabad","source":"Naukri","score":48,"discoveredOn":"2026-12-15","tier":"Low fit","skillIds":["python","sql","fastapi","rag","ci-cd","ollama"]},
+    {"id":"54","company":"Monograph","logo":5,"title":"LLM Engineer","focus":"Design and test an internal language model gateway.","city":"Bengaluru","source":"LinkedIn","score":82,"discoveredOn":"2026-12-14","tier":"Strong fit","skillIds":["python","fastapi","llm-evaluation","ollama"]},
+    {"id":"55","company":"Deep Harbor","logo":0,"title":"AI Platform Engineer","focus":"Make model deployments observable and repeatable.","city":"Remote","source":"Indeed","score":85,"discoveredOn":"2026-12-14","tier":"Strong fit","skillIds":["sql","llm-evaluation","ci-cd","embeddings","ollama"]},
+    {"id":"56","company":"Relay Labs","logo":1,"title":"Machine Learning Engineer","focus":"Improve the quality of a recommendation pipeline.","city":"Pune","source":"Naukri","score":76,"discoveredOn":"2026-12-14","tier":"Possible fit","skillIds":["python","sql","fastapi","llm-evaluation","postgresql","ollama"]},
+    {"id":"57","company":"Cobalt","logo":2,"title":"GenAI Developer","focus":"Develop a document search experience with grounded answers.","city":"Remote","source":"LinkedIn","score":60,"discoveredOn":"2026-12-14","tier":"Low fit","skillIds":["python","sql","fastapi","llm-evaluation","aws","ci-cd"]},
+    {"id":"58","company":"Crescent","logo":3,"title":"AI Automation Engineer","focus":"Automate review queues for operational teams.","city":"Remote","source":"Indeed","score":65,"discoveredOn":"2026-12-14","tier":"Possible fit","skillIds":["python","sql","llm-evaluation","docker"]},
+    {"id":"59","company":"Pixelshift","logo":4,"title":"AI Solutions Engineer","focus":"Connect enterprise data with a conversational interface.","city":"Hyderabad","source":"Naukri","score":47,"discoveredOn":"2026-12-14","tier":"Low fit","skillIds":["python","sql","fastapi","rag","postgresql","ollama"]},
+    {"id":"60","company":"Fable Systems","logo":5,"title":"NLP Engineer","focus":"Classify and route incoming support requests.","city":"Remote","source":"LinkedIn","score":53,"discoveredOn":"2026-12-14","tier":"Low fit","skillIds":["python","sql","fastapi","llm-evaluation","ci-cd"]},
+    {"id":"61","company":"Tandem","logo":0,"title":"AI Backend Engineer","focus":"Build APIs for asynchronous model workflows.","city":"Pune","source":"Indeed","score":55,"discoveredOn":"2026-12-14","tier":"Low fit","skillIds":["sql","fastapi","llm-evaluation","aws","ollama"]},
+    {"id":"62","company":"Zeno","logo":1,"title":"ML Infrastructure Engineer","focus":"Improve inference reliability and deployment speed.","city":"Pune","source":"Naukri","score":80,"discoveredOn":"2026-12-13","tier":"Strong fit","skillIds":["python","fastapi","rag","postgresql","ci-cd","embeddings"]},
+    {"id":"63","company":"Oriel","logo":2,"title":"AI Integration Engineer","focus":"Connect model outputs with existing business systems.","city":"Hyderabad","source":"LinkedIn","score":89,"discoveredOn":"2026-12-13","tier":"Strong fit","skillIds":["python","sql"]},
+    {"id":"64","company":"Vector Labs","logo":3,"title":"AI Product Engineer","focus":"Build and evaluate an AI writing assistant.","city":"Hyderabad","source":"Indeed","score":87,"discoveredOn":"2026-12-13","tier":"Strong fit","skillIds":["python","sql","fastapi","llm-evaluation","embeddings"]},
+    {"id":"65","company":"Coralstack","logo":4,"title":"AI Engineer","focus":"Build an assistant that turns long documents into structured answers.","city":"Remote","source":"Naukri","score":88,"discoveredOn":"2026-12-13","tier":"Strong fit","skillIds":["sql","fastapi","llm-evaluation","docker","postgresql","aws","embeddings","ollama"]},
+    {"id":"66","company":"Indigo AI","logo":5,"title":"Applied AI Engineer","focus":"Develop an extraction service for financial operations.","city":"Hyderabad","source":"LinkedIn","score":81,"discoveredOn":"2026-12-13","tier":"Strong fit","skillIds":["python","rag","embeddings"]},
+    {"id":"67","company":"Kiteworks","logo":0,"title":"LLM Engineer","focus":"Design and test an internal language model gateway.","city":"Remote","source":"Indeed","score":83,"discoveredOn":"2026-12-13","tier":"Strong fit","skillIds":["fastapi","aws"]},
+    {"id":"68","company":"Gridline","logo":1,"title":"AI Platform Engineer","focus":"Make model deployments observable and repeatable.","city":"Hyderabad","source":"Naukri","score":48,"discoveredOn":"2026-12-13","tier":"Low fit","skillIds":["python","sql","fastapi","rag"]},
+    {"id":"69","company":"Altair Labs","logo":2,"title":"Machine Learning Engineer","focus":"Improve the quality of a recommendation pipeline.","city":"Pune","source":"LinkedIn","score":61,"discoveredOn":"2026-12-13","tier":"Low fit","skillIds":["python","fastapi","llm-evaluation","rag","aws","ci-cd","embeddings"]},
+    {"id":"70","company":"Pillar","logo":3,"title":"GenAI Developer","focus":"Develop a document search experience with grounded answers.","city":"Hyderabad","source":"Indeed","score":72,"discoveredOn":"2026-12-13","tier":"Possible fit","skillIds":["python","sql","fastapi","postgresql","elasticsearch"]},
+    {"id":"71","company":"Radian","logo":4,"title":"AI Automation Engineer","focus":"Automate review queues for operational teams.","city":"Remote","source":"Naukri","score":65,"discoveredOn":"2026-12-13","tier":"Possible fit","skillIds":["python","fastapi","llm-evaluation","elasticsearch"]},
+    {"id":"72","company":"Lattice Bay","logo":5,"title":"AI Solutions Engineer","focus":"Connect enterprise data with a conversational interface.","city":"Bengaluru","source":"LinkedIn","score":46,"discoveredOn":"2026-12-13","tier":"Low fit","skillIds":["python","sql","fastapi","docker","rag","ci-cd","embeddings"]},
+    {"id":"73","company":"Basis Systems","logo":0,"title":"NLP Engineer","focus":"Classify and route incoming support requests.","city":"Bengaluru","source":"Indeed","score":59,"discoveredOn":"2026-12-13","tier":"Low fit","skillIds":["python","sql","fastapi","docker","postgresql","embeddings"]},
+    {"id":"74","company":"Orbit Labs","logo":0,"title":"AI Backend Engineer","focus":"Build APIs for asynchronous model workflows.","city":"Hyderabad","source":"Naukri","score":53,"discoveredOn":"2026-12-13","tier":"Low fit","skillIds":["python","sql","fastapi","ci-cd"]},
+    {"id":"75","company":"Layerform","logo":1,"title":"ML Infrastructure Engineer","focus":"Improve inference reliability and deployment speed.","city":"Bengaluru","source":"LinkedIn","score":81,"discoveredOn":"2026-12-12","tier":"Strong fit","skillIds":["python","fastapi","postgresql"]},
+    {"id":"76","company":"Prism AI","logo":2,"title":"AI Integration Engineer","focus":"Connect model outputs with existing business systems.","city":"Pune","source":"Indeed","score":87,"discoveredOn":"2026-12-12","tier":"Strong fit","skillIds":["python","sql","fastapi","llm-evaluation","aws","elasticsearch"]},
+    {"id":"77","company":"NimbleStack","logo":3,"title":"AI Product Engineer","focus":"Build and evaluate an AI writing assistant.","city":"Bengaluru","source":"Naukri","score":86,"discoveredOn":"2026-12-12","tier":"Strong fit","skillIds":["python","sql","llm-evaluation","docker","rag","embeddings"]},
+    {"id":"78","company":"Helix Data","logo":4,"title":"AI Engineer","focus":"Build an assistant that turns long documents into structured answers.","city":"Hyderabad","source":"LinkedIn","score":90,"discoveredOn":"2026-12-12","tier":"Strong fit","skillIds":["python","sql","fastapi","llm-evaluation","rag","aws","ci-cd"]},
+    {"id":"79","company":"Signal Works","logo":5,"title":"Applied AI Engineer","focus":"Develop an extraction service for financial operations.","city":"Remote","source":"Indeed","score":63,"discoveredOn":"2026-12-12","tier":"Low fit","skillIds":["python","sql","fastapi","docker","rag","aws","ci-cd","ollama"]},
+    {"id":"80","company":"Pinecone Bay","logo":0,"title":"LLM Engineer","focus":"Design and test an internal language model gateway.","city":"Pune","source":"Naukri","score":64,"discoveredOn":"2026-12-12","tier":"Low fit","skillIds":["python","fastapi","llm-evaluation","aws","elasticsearch"]},
+    {"id":"81","company":"Raster Cloud","logo":1,"title":"AI Platform Engineer","focus":"Make model deployments observable and repeatable.","city":"Hyderabad","source":"LinkedIn","score":68,"discoveredOn":"2026-12-12","tier":"Possible fit","skillIds":["llm-evaluation","postgresql","ci-cd"]},
+    {"id":"82","company":"Halftone","logo":2,"title":"Machine Learning Engineer","focus":"Improve the quality of a recommendation pipeline.","city":"Bengaluru","source":"Indeed","score":65,"discoveredOn":"2026-12-12","tier":"Possible fit","skillIds":["python","sql","fastapi","ci-cd","ollama"]},
+    {"id":"83","company":"Vertex Loop","logo":3,"title":"GenAI Developer","focus":"Develop a document search experience with grounded answers.","city":"Hyderabad","source":"Naukri","score":78,"discoveredOn":"2026-12-12","tier":"Possible fit","skillIds":["python","sql","fastapi","docker","rag","embeddings"]},
+    {"id":"84","company":"Brightwell","logo":4,"title":"AI Automation Engineer","focus":"Automate review queues for operational teams.","city":"Pune","source":"LinkedIn","score":52,"discoveredOn":"2026-12-12","tier":"Low fit","skillIds":["python","sql","fastapi","llm-evaluation","rag","postgresql","ci-cd"]},
+    {"id":"85","company":"Fluxbase","logo":5,"title":"AI Solutions Engineer","focus":"Connect enterprise data with a conversational interface.","city":"Hyderabad","source":"Indeed","score":88,"discoveredOn":"2026-12-11","tier":"Strong fit","skillIds":["sql","fastapi","llm-evaluation","aws","ci-cd","ollama"]},
+    {"id":"86","company":"Lumen Systems","logo":0,"title":"NLP Engineer","focus":"Classify and route incoming support requests.","city":"Hyderabad","source":"Naukri","score":82,"discoveredOn":"2026-12-11","tier":"Strong fit","skillIds":["python","docker","postgresql"]},
+    {"id":"87","company":"Fieldstone","logo":1,"title":"AI Backend Engineer","focus":"Build APIs for asynchronous model workflows.","city":"Pune","source":"LinkedIn","score":81,"discoveredOn":"2026-12-11","tier":"Strong fit","skillIds":["python","llm-evaluation","docker","postgresql","aws","ci-cd","embeddings"]},
+    {"id":"88","company":"Parallax","logo":2,"title":"ML Infrastructure Engineer","focus":"Improve inference reliability and deployment speed.","city":"Hyderabad","source":"Indeed","score":89,"discoveredOn":"2026-12-11","tier":"Strong fit","skillIds":["python","fastapi","llm-evaluation","docker","aws","embeddings"]},
+    {"id":"89","company":"Mintwave","logo":3,"title":"AI Integration Engineer","focus":"Connect model outputs with existing business systems.","city":"Remote","source":"Naukri","score":87,"discoveredOn":"2026-12-11","tier":"Strong fit","skillIds":["python","sql","rag","postgresql","aws","embeddings"]},
+    {"id":"90","company":"Sundial","logo":4,"title":"AI Product Engineer","focus":"Build and evaluate an AI writing assistant.","city":"Pune","source":"LinkedIn","score":89,"discoveredOn":"2026-12-11","tier":"Strong fit","skillIds":["python","sql","fastapi"]},
+    {"id":"91","company":"Monograph","logo":5,"title":"AI Engineer","focus":"Build an assistant that turns long documents into structured answers.","city":"Hyderabad","source":"Indeed","score":85,"discoveredOn":"2026-12-11","tier":"Strong fit","skillIds":["python","sql","fastapi","rag","postgresql","aws","ci-cd"]},
+    {"id":"92","company":"Deep Harbor","logo":0,"title":"Applied AI Engineer","focus":"Develop an extraction service for financial operations.","city":"Remote","source":"Naukri","score":71,"discoveredOn":"2026-12-11","tier":"Possible fit","skillIds":["python","sql","embeddings","ollama"]},
+    {"id":"93","company":"Relay Labs","logo":1,"title":"LLM Engineer","focus":"Design and test an internal language model gateway.","city":"Bengaluru","source":"LinkedIn","score":53,"discoveredOn":"2026-12-11","tier":"Low fit","skillIds":["python","sql","llm-evaluation","docker","aws","ollama"]},
+    {"id":"94","company":"Cobalt","logo":2,"title":"AI Platform Engineer","focus":"Make model deployments observable and repeatable.","city":"Bengaluru","source":"Indeed","score":53,"discoveredOn":"2026-12-11","tier":"Low fit","skillIds":["python","fastapi","postgresql","embeddings"]},
+    {"id":"95","company":"Crescent","logo":3,"title":"Machine Learning Engineer","focus":"Improve the quality of a recommendation pipeline.","city":"Pune","source":"Naukri","score":47,"discoveredOn":"2026-12-11","tier":"Low fit","skillIds":["python","sql","fastapi","llm-evaluation","docker","ci-cd","elasticsearch"]},
+    {"id":"96","company":"Pixelshift","logo":4,"title":"GenAI Developer","focus":"Develop a document search experience with grounded answers.","city":"Pune","source":"LinkedIn","score":69,"discoveredOn":"2026-12-11","tier":"Possible fit","skillIds":["python","sql","fastapi","llm-evaluation","docker","rag","elasticsearch"]},
+    {"id":"97","company":"Fable Systems","logo":5,"title":"AI Automation Engineer","focus":"Automate review queues for operational teams.","city":"Pune","source":"Indeed","score":73,"discoveredOn":"2026-12-11","tier":"Possible fit","skillIds":["python","llm-evaluation","docker"]},
+    {"id":"98","company":"Tandem","logo":0,"title":"AI Solutions Engineer","focus":"Connect enterprise data with a conversational interface.","city":"Pune","source":"Naukri","score":54,"discoveredOn":"2026-12-11","tier":"Low fit","skillIds":["python","sql","fastapi","llm-evaluation"]},
+    {"id":"99","company":"Zeno","logo":1,"title":"NLP Engineer","focus":"Classify and route incoming support requests.","city":"Bengaluru","source":"LinkedIn","score":68,"discoveredOn":"2026-12-11","tier":"Possible fit","skillIds":["python","sql","fastapi","docker","rag","ci-cd","embeddings","elasticsearch"]},
+    {"id":"100","company":"Oriel","logo":2,"title":"AI Backend Engineer","focus":"Build APIs for asynchronous model workflows.","city":"Hyderabad","source":"Indeed","score":82,"discoveredOn":"2026-12-10","tier":"Strong fit","skillIds":["python","sql"]},
+    {"id":"101","company":"Vector Labs","logo":3,"title":"ML Infrastructure Engineer","focus":"Improve inference reliability and deployment speed.","city":"Remote","source":"Naukri","score":89,"discoveredOn":"2026-12-10","tier":"Strong fit","skillIds":["python","sql","fastapi","llm-evaluation","elasticsearch"]},
+    {"id":"102","company":"Coralstack","logo":4,"title":"AI Integration Engineer","focus":"Connect model outputs with existing business systems.","city":"Remote","source":"LinkedIn","score":84,"discoveredOn":"2026-12-10","tier":"Strong fit","skillIds":["python","sql","postgresql","elasticsearch"]},
+    {"id":"103","company":"Indigo AI","logo":5,"title":"AI Product Engineer","focus":"Build and evaluate an AI writing assistant.","city":"Bengaluru","source":"Indeed","score":79,"discoveredOn":"2026-12-10","tier":"Possible fit","skillIds":["python","sql","fastapi","docker","rag","ollama"]},
+    {"id":"104","company":"Kiteworks","logo":0,"title":"AI Engineer","focus":"Build an assistant that turns long documents into structured answers.","city":"Pune","source":"Naukri","score":58,"discoveredOn":"2026-12-10","tier":"Low fit","skillIds":["python","sql","fastapi","llm-evaluation","postgresql"]},
+    {"id":"105","company":"Gridline","logo":1,"title":"Applied AI Engineer","focus":"Develop an extraction service for financial operations.","city":"Hyderabad","source":"LinkedIn","score":60,"discoveredOn":"2026-12-10","tier":"Low fit","skillIds":["python","docker","postgresql","ollama"]},
+    {"id":"106","company":"Altair Labs","logo":2,"title":"LLM Engineer","focus":"Design and test an internal language model gateway.","city":"Hyderabad","source":"Indeed","score":57,"discoveredOn":"2026-12-10","tier":"Low fit","skillIds":["python","sql","llm-evaluation","ci-cd"]},
+    {"id":"107","company":"Pillar","logo":3,"title":"AI Platform Engineer","focus":"Make model deployments observable and repeatable.","city":"Pune","source":"Naukri","score":57,"discoveredOn":"2026-12-10","tier":"Low fit","skillIds":["python","sql","fastapi","llm-evaluation","docker","rag","postgresql"]},
+    {"id":"108","company":"Radian","logo":4,"title":"Machine Learning Engineer","focus":"Improve the quality of a recommendation pipeline.","city":"Bengaluru","source":"LinkedIn","score":71,"discoveredOn":"2026-12-10","tier":"Possible fit","skillIds":["python","sql","fastapi","docker","rag","postgresql"]},
+    {"id":"109","company":"Lattice Bay","logo":5,"title":"GenAI Developer","focus":"Develop a document search experience with grounded answers.","city":"Hyderabad","source":"Indeed","score":83,"discoveredOn":"2026-12-09","tier":"Strong fit","skillIds":["python","sql","fastapi","llm-evaluation","rag","aws","embeddings"]},
+    {"id":"110","company":"Basis Systems","logo":0,"title":"AI Automation Engineer","focus":"Automate review queues for operational teams.","city":"Remote","source":"Naukri","score":83,"discoveredOn":"2026-12-09","tier":"Strong fit","skillIds":["python","sql","llm-evaluation","docker","rag","aws","embeddings"]},
+    {"id":"111","company":"Orbit Labs","logo":0,"title":"AI Solutions Engineer","focus":"Connect enterprise data with a conversational interface.","city":"Remote","source":"LinkedIn","score":78,"discoveredOn":"2026-12-09","tier":"Possible fit","skillIds":["python","sql","fastapi","aws","embeddings","elasticsearch"]},
+    {"id":"112","company":"Layerform","logo":1,"title":"NLP Engineer","focus":"Classify and route incoming support requests.","city":"Bengaluru","source":"Indeed","score":76,"discoveredOn":"2026-12-09","tier":"Possible fit","skillIds":["python","sql","postgresql"]},
+    {"id":"113","company":"Prism AI","logo":2,"title":"AI Backend Engineer","focus":"Build APIs for asynchronous model workflows.","city":"Remote","source":"Naukri","score":59,"discoveredOn":"2026-12-09","tier":"Low fit","skillIds":["python","sql","rag","ollama"]},
+    {"id":"114","company":"NimbleStack","logo":3,"title":"ML Infrastructure Engineer","focus":"Improve inference reliability and deployment speed.","city":"Remote","source":"LinkedIn","score":79,"discoveredOn":"2026-12-09","tier":"Possible fit","skillIds":["python","fastapi","llm-evaluation","docker","rag","ollama"]},
+    {"id":"115","company":"Helix Data","logo":4,"title":"AI Integration Engineer","focus":"Connect model outputs with existing business systems.","city":"Remote","source":"Indeed","score":87,"discoveredOn":"2026-12-08","tier":"Strong fit","skillIds":["python","sql","llm-evaluation","postgresql","ci-cd","embeddings"]},
+    {"id":"116","company":"Signal Works","logo":5,"title":"AI Product Engineer","focus":"Build and evaluate an AI writing assistant.","city":"Bengaluru","source":"Naukri","score":87,"discoveredOn":"2026-12-08","tier":"Strong fit","skillIds":["python","fastapi","llm-evaluation","rag","postgresql","aws","embeddings"]},
+    {"id":"117","company":"Pinecone Bay","logo":0,"title":"AI Engineer","focus":"Build an assistant that turns long documents into structured answers.","city":"Remote","source":"LinkedIn","score":89,"discoveredOn":"2026-12-08","tier":"Strong fit","skillIds":["python","sql","fastapi","llm-evaluation","docker","rag","ci-cd"]},
+    {"id":"118","company":"Raster Cloud","logo":1,"title":"Applied AI Engineer","focus":"Develop an extraction service for financial operations.","city":"Hyderabad","source":"Indeed","score":90,"discoveredOn":"2026-12-08","tier":"Strong fit","skillIds":["docker"]},
+    {"id":"119","company":"Halftone","logo":2,"title":"LLM Engineer","focus":"Design and test an internal language model gateway.","city":"Remote","source":"Naukri","score":83,"discoveredOn":"2026-12-08","tier":"Strong fit","skillIds":["python","fastapi","llm-evaluation","docker","rag"]},
+    {"id":"120","company":"Vertex Loop","logo":3,"title":"AI Platform Engineer","focus":"Make model deployments observable and repeatable.","city":"Remote","source":"LinkedIn","score":63,"discoveredOn":"2026-12-08","tier":"Low fit","skillIds":["python","sql","fastapi","llm-evaluation","rag","elasticsearch"]},
+    {"id":"121","company":"Brightwell","logo":4,"title":"Machine Learning Engineer","focus":"Improve the quality of a recommendation pipeline.","city":"Pune","source":"Indeed","score":74,"discoveredOn":"2026-12-08","tier":"Possible fit","skillIds":["python","llm-evaluation","postgresql"]},
+    {"id":"122","company":"Fluxbase","logo":5,"title":"GenAI Developer","focus":"Develop a document search experience with grounded answers.","city":"Hyderabad","source":"Naukri","score":65,"discoveredOn":"2026-12-08","tier":"Possible fit","skillIds":["python","sql","fastapi","postgresql","ollama"]},
+    {"id":"123","company":"Lumen Systems","logo":0,"title":"AI Automation Engineer","focus":"Automate review queues for operational teams.","city":"Pune","source":"LinkedIn","score":79,"discoveredOn":"2026-12-08","tier":"Possible fit","skillIds":["python","sql","aws","ci-cd","elasticsearch"]},
+    {"id":"124","company":"Fieldstone","logo":1,"title":"AI Solutions Engineer","focus":"Connect enterprise data with a conversational interface.","city":"Bengaluru","source":"Indeed","score":76,"discoveredOn":"2026-12-08","tier":"Possible fit","skillIds":["python","sql","fastapi","llm-evaluation","docker","postgresql","aws","embeddings","ollama"]},
+    {"id":"125","company":"Parallax","logo":2,"title":"NLP Engineer","focus":"Classify and route incoming support requests.","city":"Hyderabad","source":"Naukri","score":73,"discoveredOn":"2026-12-08","tier":"Possible fit","skillIds":["python","sql","postgresql","aws"]},
+    {"id":"126","company":"Mintwave","logo":3,"title":"AI Backend Engineer","focus":"Build APIs for asynchronous model workflows.","city":"Hyderabad","source":"LinkedIn","score":86,"discoveredOn":"2026-12-07","tier":"Strong fit","skillIds":["python","sql","llm-evaluation","rag","embeddings","ollama","elasticsearch"]},
+    {"id":"127","company":"Sundial","logo":4,"title":"ML Infrastructure Engineer","focus":"Improve inference reliability and deployment speed.","city":"Bengaluru","source":"Indeed","score":50,"discoveredOn":"2026-12-07","tier":"Low fit","skillIds":["python","sql","fastapi","docker","rag","embeddings"]},
+    {"id":"128","company":"Monograph","logo":5,"title":"AI Integration Engineer","focus":"Connect model outputs with existing business systems.","city":"Hyderabad","source":"Naukri","score":58,"discoveredOn":"2026-12-07","tier":"Low fit","skillIds":["python","sql","rag"]},
+    {"id":"129","company":"Deep Harbor","logo":0,"title":"AI Product Engineer","focus":"Build and evaluate an AI writing assistant.","city":"Hyderabad","source":"LinkedIn","score":65,"discoveredOn":"2026-12-07","tier":"Possible fit","skillIds":["python","sql","llm-evaluation"]},
+    {"id":"130","company":"Relay Labs","logo":1,"title":"AI Engineer","focus":"Build an assistant that turns long documents into structured answers.","city":"Hyderabad","source":"Indeed","score":60,"discoveredOn":"2026-12-07","tier":"Low fit","skillIds":["sql","fastapi","llm-evaluation","docker","rag","postgresql"]},
+    {"id":"131","company":"Cobalt","logo":2,"title":"Applied AI Engineer","focus":"Develop an extraction service for financial operations.","city":"Remote","source":"Naukri","score":87,"discoveredOn":"2026-12-06","tier":"Strong fit","skillIds":["python","sql","docker","embeddings"]},
+    {"id":"132","company":"Crescent","logo":3,"title":"LLM Engineer","focus":"Design and test an internal language model gateway.","city":"Bengaluru","source":"LinkedIn","score":84,"discoveredOn":"2026-12-06","tier":"Strong fit","skillIds":["python","sql","docker","embeddings"]},
+    {"id":"133","company":"Pixelshift","logo":4,"title":"AI Platform Engineer","focus":"Make model deployments observable and repeatable.","city":"Bengaluru","source":"Indeed","score":82,"discoveredOn":"2026-12-06","tier":"Strong fit","skillIds":["python","sql","llm-evaluation","docker","elasticsearch"]},
+    {"id":"134","company":"Fable Systems","logo":5,"title":"Machine Learning Engineer","focus":"Improve the quality of a recommendation pipeline.","city":"Pune","source":"Naukri","score":78,"discoveredOn":"2026-12-06","tier":"Possible fit","skillIds":["python","fastapi","docker","postgresql","aws","ci-cd","elasticsearch"]},
+    {"id":"135","company":"Tandem","logo":0,"title":"GenAI Developer","focus":"Develop a document search experience with grounded answers.","city":"Remote","source":"LinkedIn","score":79,"discoveredOn":"2026-12-06","tier":"Possible fit","skillIds":["python","sql","fastapi","docker","rag","postgresql"]},
+    {"id":"136","company":"Zeno","logo":1,"title":"AI Automation Engineer","focus":"Automate review queues for operational teams.","city":"Remote","source":"Indeed","score":54,"discoveredOn":"2026-12-06","tier":"Low fit","skillIds":["python","sql","fastapi","docker","rag","embeddings","ollama"]},
+    {"id":"137","company":"Oriel","logo":2,"title":"AI Solutions Engineer","focus":"Connect enterprise data with a conversational interface.","city":"Bengaluru","source":"Naukri","score":61,"discoveredOn":"2026-12-06","tier":"Low fit","skillIds":["python","sql","llm-evaluation","docker","postgresql","embeddings"]},
+    {"id":"138","company":"Vector Labs","logo":3,"title":"NLP Engineer","focus":"Classify and route incoming support requests.","city":"Bengaluru","source":"LinkedIn","score":68,"discoveredOn":"2026-12-06","tier":"Possible fit","skillIds":["python","sql","aws","ollama"]},
+    {"id":"139","company":"Coralstack","logo":4,"title":"AI Backend Engineer","focus":"Build APIs for asynchronous model workflows.","city":"Bengaluru","source":"Indeed","score":89,"discoveredOn":"2026-12-05","tier":"Strong fit","skillIds":["python","sql","docker","postgresql","ci-cd","elasticsearch"]},
+    {"id":"140","company":"Indigo AI","logo":5,"title":"ML Infrastructure Engineer","focus":"Improve inference reliability and deployment speed.","city":"Remote","source":"Naukri","score":69,"discoveredOn":"2026-12-05","tier":"Possible fit","skillIds":["python","sql"]},
+    {"id":"141","company":"Kiteworks","logo":0,"title":"AI Integration Engineer","focus":"Connect model outputs with existing business systems.","city":"Pune","source":"LinkedIn","score":76,"discoveredOn":"2026-12-05","tier":"Possible fit","skillIds":["python","sql","fastapi","docker","postgresql","aws"]},
+    {"id":"142","company":"Gridline","logo":1,"title":"AI Product Engineer","focus":"Build and evaluate an AI writing assistant.","city":"Hyderabad","source":"Indeed","score":62,"discoveredOn":"2026-12-05","tier":"Low fit","skillIds":["python","sql","fastapi","docker","rag","postgresql"]},
+    {"id":"143","company":"Altair Labs","logo":2,"title":"AI Engineer","focus":"Build an assistant that turns long documents into structured answers.","city":"Pune","source":"Naukri","score":87,"discoveredOn":"2026-12-04","tier":"Strong fit","skillIds":["python","fastapi","llm-evaluation","ci-cd"]},
+    {"id":"144","company":"Pillar","logo":3,"title":"Applied AI Engineer","focus":"Develop an extraction service for financial operations.","city":"Hyderabad","source":"LinkedIn","score":89,"discoveredOn":"2026-12-04","tier":"Strong fit","skillIds":["python","sql","llm-evaluation"]},
+    {"id":"145","company":"Radian","logo":4,"title":"LLM Engineer","focus":"Design and test an internal language model gateway.","city":"Remote","source":"Indeed","score":89,"discoveredOn":"2026-12-04","tier":"Strong fit","skillIds":["python","fastapi","llm-evaluation","rag","postgresql","ci-cd","ollama"]},
+    {"id":"146","company":"Lattice Bay","logo":5,"title":"AI Platform Engineer","focus":"Make model deployments observable and repeatable.","city":"Hyderabad","source":"Naukri","score":48,"discoveredOn":"2026-12-04","tier":"Low fit","skillIds":["python","aws"]},
+    {"id":"147","company":"Basis Systems","logo":0,"title":"Machine Learning Engineer","focus":"Improve the quality of a recommendation pipeline.","city":"Remote","source":"LinkedIn","score":48,"discoveredOn":"2026-12-04","tier":"Low fit","skillIds":["python","sql","fastapi","docker","rag"]},
+    {"id":"148","company":"Orbit Labs","logo":0,"title":"GenAI Developer","focus":"Develop a document search experience with grounded answers.","city":"Pune","source":"Indeed","score":76,"discoveredOn":"2026-12-04","tier":"Possible fit","skillIds":["sql","rag","aws","ci-cd"]},
+    {"id":"149","company":"Layerform","logo":1,"title":"AI Automation Engineer","focus":"Automate review queues for operational teams.","city":"Remote","source":"Naukri","score":48,"discoveredOn":"2026-12-04","tier":"Low fit","skillIds":["python","sql","fastapi","docker","ci-cd"]},
+    {"id":"150","company":"Prism AI","logo":2,"title":"AI Solutions Engineer","focus":"Connect enterprise data with a conversational interface.","city":"Remote","source":"LinkedIn","score":59,"discoveredOn":"2026-12-04","tier":"Low fit","skillIds":["python","sql","llm-evaluation","docker","rag","postgresql","ollama"]},
+    {"id":"151","company":"NimbleStack","logo":3,"title":"NLP Engineer","focus":"Classify and route incoming support requests.","city":"Hyderabad","source":"Indeed","score":49,"discoveredOn":"2026-12-04","tier":"Low fit","skillIds":["python","sql","rag","ollama"]},
+    {"id":"152","company":"Helix Data","logo":4,"title":"AI Backend Engineer","focus":"Build APIs for asynchronous model workflows.","city":"Hyderabad","source":"Naukri","score":78,"discoveredOn":"2026-12-04","tier":"Possible fit","skillIds":["python","fastapi","llm-evaluation","rag"]},
+    {"id":"153","company":"Signal Works","logo":5,"title":"ML Infrastructure Engineer","focus":"Improve inference reliability and deployment speed.","city":"Remote","source":"LinkedIn","score":85,"discoveredOn":"2026-12-03","tier":"Strong fit","skillIds":["python","sql","fastapi","docker","rag","ci-cd","elasticsearch"]},
+    {"id":"154","company":"Pinecone Bay","logo":0,"title":"AI Integration Engineer","focus":"Connect model outputs with existing business systems.","city":"Pune","source":"Indeed","score":85,"discoveredOn":"2026-12-03","tier":"Strong fit","skillIds":["python","sql","fastapi","ollama"]},
+    {"id":"155","company":"Raster Cloud","logo":1,"title":"AI Product Engineer","focus":"Build and evaluate an AI writing assistant.","city":"Hyderabad","source":"Naukri","score":63,"discoveredOn":"2026-12-03","tier":"Low fit","skillIds":["python","sql","fastapi","llm-evaluation","postgresql"]},
+    {"id":"156","company":"Halftone","logo":2,"title":"AI Engineer","focus":"Build an assistant that turns long documents into structured answers.","city":"Remote","source":"LinkedIn","score":67,"discoveredOn":"2026-12-03","tier":"Possible fit","skillIds":["python","sql","fastapi","docker","aws","ci-cd"]},
+    {"id":"157","company":"Vertex Loop","logo":3,"title":"Applied AI Engineer","focus":"Develop an extraction service for financial operations.","city":"Pune","source":"Indeed","score":79,"discoveredOn":"2026-12-03","tier":"Possible fit","skillIds":["python","fastapi","llm-evaluation","docker"]},
+    {"id":"158","company":"Brightwell","logo":4,"title":"LLM Engineer","focus":"Design and test an internal language model gateway.","city":"Remote","source":"Naukri","score":52,"discoveredOn":"2026-12-03","tier":"Low fit","skillIds":["sql","rag","aws"]},
+    {"id":"159","company":"Fluxbase","logo":5,"title":"AI Platform Engineer","focus":"Make model deployments observable and repeatable.","city":"Hyderabad","source":"LinkedIn","score":60,"discoveredOn":"2026-12-03","tier":"Low fit","skillIds":["sql","fastapi","llm-evaluation","docker","rag"]},
+    {"id":"160","company":"Lumen Systems","logo":0,"title":"Machine Learning Engineer","focus":"Improve the quality of a recommendation pipeline.","city":"Bengaluru","source":"Indeed","score":84,"discoveredOn":"2026-12-02","tier":"Strong fit","skillIds":["fastapi","rag"]},
+    {"id":"161","company":"Fieldstone","logo":1,"title":"GenAI Developer","focus":"Develop a document search experience with grounded answers.","city":"Hyderabad","source":"Naukri","score":82,"discoveredOn":"2026-12-02","tier":"Strong fit","skillIds":["python","fastapi","rag","aws","elasticsearch"]},
+    {"id":"162","company":"Parallax","logo":2,"title":"AI Automation Engineer","focus":"Automate review queues for operational teams.","city":"Hyderabad","source":"LinkedIn","score":55,"discoveredOn":"2026-12-02","tier":"Low fit","skillIds":["python","aws","elasticsearch"]},
+    {"id":"163","company":"Mintwave","logo":3,"title":"AI Solutions Engineer","focus":"Connect enterprise data with a conversational interface.","city":"Hyderabad","source":"Indeed","score":49,"discoveredOn":"2026-12-02","tier":"Low fit","skillIds":["python","sql","fastapi","rag","ci-cd","embeddings","ollama","elasticsearch"]},
+    {"id":"164","company":"Sundial","logo":4,"title":"NLP Engineer","focus":"Classify and route incoming support requests.","city":"Bengaluru","source":"Naukri","score":50,"discoveredOn":"2026-12-02","tier":"Low fit","skillIds":["python","sql","fastapi","llm-evaluation","docker","rag","ci-cd"]},
+    {"id":"165","company":"Monograph","logo":5,"title":"AI Backend Engineer","focus":"Build APIs for asynchronous model workflows.","city":"Hyderabad","source":"LinkedIn","score":80,"discoveredOn":"2026-12-01","tier":"Strong fit","skillIds":["python","fastapi","llm-evaluation","rag","ci-cd","elasticsearch"]},
+    {"id":"166","company":"Deep Harbor","logo":0,"title":"ML Infrastructure Engineer","focus":"Improve inference reliability and deployment speed.","city":"Pune","source":"Indeed","score":81,"discoveredOn":"2026-12-01","tier":"Strong fit","skillIds":["python","sql","fastapi","docker","rag","embeddings"]},
+    {"id":"167","company":"Relay Labs","logo":1,"title":"AI Integration Engineer","focus":"Connect model outputs with existing business systems.","city":"Bengaluru","source":"Naukri","score":82,"discoveredOn":"2026-12-01","tier":"Strong fit","skillIds":["python","llm-evaluation","rag","aws","ci-cd"]},
+    {"id":"168","company":"Cobalt","logo":2,"title":"AI Product Engineer","focus":"Build and evaluate an AI writing assistant.","city":"Bengaluru","source":"LinkedIn","score":81,"discoveredOn":"2026-12-01","tier":"Strong fit","skillIds":["python","sql","llm-evaluation","docker","rag","ci-cd"]},
+    {"id":"169","company":"Crescent","logo":3,"title":"AI Engineer","focus":"Build an assistant that turns long documents into structured answers.","city":"Hyderabad","source":"Indeed","score":74,"discoveredOn":"2026-12-01","tier":"Possible fit","skillIds":["python","sql","fastapi","llm-evaluation","postgresql","ollama"]},
+    {"id":"170","company":"Pixelshift","logo":4,"title":"Applied AI Engineer","focus":"Develop an extraction service for financial operations.","city":"Hyderabad","source":"Naukri","score":66,"discoveredOn":"2026-12-01","tier":"Possible fit","skillIds":["python","sql","llm-evaluation","docker","postgresql","aws","ollama"]},
+    {"id":"171","company":"Fable Systems","logo":5,"title":"LLM Engineer","focus":"Design and test an internal language model gateway.","city":"Hyderabad","source":"LinkedIn","score":75,"discoveredOn":"2026-12-01","tier":"Possible fit","skillIds":["python","sql","docker","postgresql"]},
+    {"id":"172","company":"Tandem","logo":0,"title":"AI Platform Engineer","focus":"Make model deployments observable and repeatable.","city":"Bengaluru","source":"Indeed","score":73,"discoveredOn":"2026-12-01","tier":"Possible fit","skillIds":["python","sql","fastapi","rag","aws"]},
+    {"id":"173","company":"Zeno","logo":1,"title":"Machine Learning Engineer","focus":"Improve the quality of a recommendation pipeline.","city":"Remote","source":"Naukri","score":48,"discoveredOn":"2026-12-01","tier":"Low fit","skillIds":["python","sql","fastapi","llm-evaluation","docker","rag","postgresql","elasticsearch"]},
+    {"id":"174","company":"Oriel","logo":2,"title":"GenAI Developer","focus":"Develop a document search experience with grounded answers.","city":"Pune","source":"LinkedIn","score":60,"discoveredOn":"2026-12-01","tier":"Low fit","skillIds":["python","docker","postgresql","elasticsearch"]},
+    {"id":"175","company":"Vector Labs","logo":3,"title":"AI Automation Engineer","focus":"Automate review queues for operational teams.","city":"Pune","source":"Indeed","score":60,"discoveredOn":"2026-12-01","tier":"Low fit","skillIds":["python","sql","rag","aws"]},
+    {"id":"176","company":"Coralstack","logo":4,"title":"AI Solutions Engineer","focus":"Connect enterprise data with a conversational interface.","city":"Pune","source":"Naukri","score":58,"discoveredOn":"2026-12-01","tier":"Low fit","skillIds":["python","sql","rag","elasticsearch"]},
+    {"id":"177","company":"Indigo AI","logo":5,"title":"NLP Engineer","focus":"Classify and route incoming support requests.","city":"Remote","source":"LinkedIn","score":90,"discoveredOn":"2026-11-30","tier":"Strong fit","skillIds":["python","llm-evaluation","docker","rag","embeddings"]},
+    {"id":"178","company":"Kiteworks","logo":0,"title":"AI Backend Engineer","focus":"Build APIs for asynchronous model workflows.","city":"Hyderabad","source":"Indeed","score":86,"discoveredOn":"2026-11-30","tier":"Strong fit","skillIds":["fastapi","rag"]},
+    {"id":"179","company":"Gridline","logo":1,"title":"ML Infrastructure Engineer","focus":"Improve inference reliability and deployment speed.","city":"Hyderabad","source":"Naukri","score":62,"discoveredOn":"2026-11-30","tier":"Low fit","skillIds":["python","sql","fastapi","llm-evaluation","docker","elasticsearch"]},
+    {"id":"180","company":"Altair Labs","logo":2,"title":"AI Integration Engineer","focus":"Connect model outputs with existing business systems.","city":"Bengaluru","source":"LinkedIn","score":76,"discoveredOn":"2026-11-30","tier":"Possible fit","skillIds":["python","llm-evaluation","docker","elasticsearch"]},
+    {"id":"181","company":"Pillar","logo":3,"title":"AI Product Engineer","focus":"Build and evaluate an AI writing assistant.","city":"Remote","source":"Indeed","score":77,"discoveredOn":"2026-11-30","tier":"Possible fit","skillIds":["python","fastapi","rag"]},
+    {"id":"182","company":"Radian","logo":4,"title":"AI Engineer","focus":"Build an assistant that turns long documents into structured answers.","city":"Pune","source":"Naukri","score":60,"discoveredOn":"2026-11-30","tier":"Low fit","skillIds":["python","fastapi","llm-evaluation","rag","postgresql","aws","elasticsearch"]},
+    {"id":"183","company":"Lattice Bay","logo":5,"title":"Applied AI Engineer","focus":"Develop an extraction service for financial operations.","city":"Remote","source":"LinkedIn","score":69,"discoveredOn":"2026-11-30","tier":"Possible fit","skillIds":["python","fastapi","embeddings"]},
+    {"id":"184","company":"Basis Systems","logo":0,"title":"LLM Engineer","focus":"Design and test an internal language model gateway.","city":"Remote","source":"Indeed","score":87,"discoveredOn":"2026-11-29","tier":"Strong fit","skillIds":["python","sql","fastapi","llm-evaluation","docker","rag"]},
+    {"id":"185","company":"Orbit Labs","logo":0,"title":"AI Platform Engineer","focus":"Make model deployments observable and repeatable.","city":"Pune","source":"Naukri","score":66,"discoveredOn":"2026-11-29","tier":"Possible fit","skillIds":["python","sql","fastapi","llm-evaluation","docker","rag","embeddings"]},
+    {"id":"186","company":"Layerform","logo":1,"title":"Machine Learning Engineer","focus":"Improve the quality of a recommendation pipeline.","city":"Pune","source":"LinkedIn","score":60,"discoveredOn":"2026-11-29","tier":"Low fit","skillIds":["python","docker","postgresql"]},
+    {"id":"187","company":"Prism AI","logo":2,"title":"GenAI Developer","focus":"Develop a document search experience with grounded answers.","city":"Hyderabad","source":"Indeed","score":77,"discoveredOn":"2026-11-29","tier":"Possible fit","skillIds":["python","sql","fastapi","llm-evaluation","docker","rag","embeddings","ollama"]},
+    {"id":"188","company":"NimbleStack","logo":3,"title":"AI Automation Engineer","focus":"Automate review queues for operational teams.","city":"Hyderabad","source":"Naukri","score":82,"discoveredOn":"2026-11-28","tier":"Strong fit","skillIds":["python","postgresql","ci-cd"]},
+    {"id":"189","company":"Helix Data","logo":4,"title":"AI Solutions Engineer","focus":"Connect enterprise data with a conversational interface.","city":"Bengaluru","source":"LinkedIn","score":86,"discoveredOn":"2026-11-28","tier":"Strong fit","skillIds":["python","sql","fastapi","llm-evaluation","docker","rag","elasticsearch"]},
+    {"id":"190","company":"Signal Works","logo":5,"title":"NLP Engineer","focus":"Classify and route incoming support requests.","city":"Pune","source":"Indeed","score":71,"discoveredOn":"2026-11-28","tier":"Possible fit","skillIds":["python","fastapi","llm-evaluation","postgresql","ci-cd"]},
+    {"id":"191","company":"Pinecone Bay","logo":0,"title":"AI Backend Engineer","focus":"Build APIs for asynchronous model workflows.","city":"Remote","source":"Naukri","score":73,"discoveredOn":"2026-11-28","tier":"Possible fit","skillIds":["python","sql","docker","rag","elasticsearch"]},
+    {"id":"192","company":"Raster Cloud","logo":1,"title":"ML Infrastructure Engineer","focus":"Improve inference reliability and deployment speed.","city":"Remote","source":"LinkedIn","score":71,"discoveredOn":"2026-11-28","tier":"Possible fit","skillIds":["python","sql","fastapi","llm-evaluation","postgresql","aws","ci-cd"]},
+    {"id":"193","company":"Halftone","logo":2,"title":"AI Integration Engineer","focus":"Connect model outputs with existing business systems.","city":"Bengaluru","source":"Indeed","score":77,"discoveredOn":"2026-11-28","tier":"Possible fit","skillIds":["python","sql","llm-evaluation","docker","embeddings"]},
+    {"id":"194","company":"Vertex Loop","logo":3,"title":"AI Product Engineer","focus":"Build and evaluate an AI writing assistant.","city":"Bengaluru","source":"Naukri","score":81,"discoveredOn":"2026-11-27","tier":"Strong fit","skillIds":["python","sql","fastapi"]},
+    {"id":"195","company":"Brightwell","logo":4,"title":"AI Engineer","focus":"Build an assistant that turns long documents into structured answers.","city":"Hyderabad","source":"LinkedIn","score":79,"discoveredOn":"2026-11-27","tier":"Possible fit","skillIds":["python","sql","llm-evaluation","rag","ollama"]},
+    {"id":"196","company":"Fluxbase","logo":5,"title":"Applied AI Engineer","focus":"Develop an extraction service for financial operations.","city":"Pune","source":"Indeed","score":77,"discoveredOn":"2026-11-27","tier":"Possible fit","skillIds":["python","sql","fastapi","docker","rag","postgresql","elasticsearch"]},
+    {"id":"197","company":"Lumen Systems","logo":0,"title":"LLM Engineer","focus":"Design and test an internal language model gateway.","city":"Hyderabad","source":"Naukri","score":84,"discoveredOn":"2026-11-26","tier":"Strong fit","skillIds":["python","sql"]},
+    {"id":"198","company":"Fieldstone","logo":1,"title":"AI Platform Engineer","focus":"Make model deployments observable and repeatable.","city":"Hyderabad","source":"LinkedIn","score":87,"discoveredOn":"2026-11-26","tier":"Strong fit","skillIds":["python","sql","postgresql","ollama"]},
+    {"id":"199","company":"Parallax","logo":2,"title":"Machine Learning Engineer","focus":"Improve the quality of a recommendation pipeline.","city":"Remote","source":"Indeed","score":89,"discoveredOn":"2026-11-26","tier":"Strong fit","skillIds":["sql","ci-cd"]},
+    {"id":"200","company":"Mintwave","logo":3,"title":"GenAI Developer","focus":"Develop a document search experience with grounded answers.","city":"Pune","source":"Naukri","score":62,"discoveredOn":"2026-11-26","tier":"Low fit","skillIds":["python","sql","fastapi","llm-evaluation","docker","rag"]},
+    {"id":"201","company":"Sundial","logo":4,"title":"AI Automation Engineer","focus":"Automate review queues for operational teams.","city":"Remote","source":"LinkedIn","score":62,"discoveredOn":"2026-11-26","tier":"Low fit","skillIds":["python","fastapi","docker","rag","postgresql","embeddings","ollama"]},
+    {"id":"202","company":"Monograph","logo":5,"title":"AI Solutions Engineer","focus":"Connect enterprise data with a conversational interface.","city":"Pune","source":"Indeed","score":68,"discoveredOn":"2026-11-26","tier":"Possible fit","skillIds":["python","sql","rag","aws"]},
+    {"id":"203","company":"Deep Harbor","logo":0,"title":"NLP Engineer","focus":"Classify and route incoming support requests.","city":"Remote","source":"Naukri","score":61,"discoveredOn":"2026-11-26","tier":"Low fit","skillIds":["sql","docker","postgresql","ci-cd"]},
+    {"id":"204","company":"Relay Labs","logo":1,"title":"AI Backend Engineer","focus":"Build APIs for asynchronous model workflows.","city":"Bengaluru","source":"LinkedIn","score":49,"discoveredOn":"2026-11-26","tier":"Low fit","skillIds":["python","sql","fastapi","docker","postgresql","ci-cd","embeddings"]},
+    {"id":"205","company":"Cobalt","logo":2,"title":"ML Infrastructure Engineer","focus":"Improve inference reliability and deployment speed.","city":"Pune","source":"Indeed","score":68,"discoveredOn":"2026-11-26","tier":"Possible fit","skillIds":["python","sql","fastapi","rag","postgresql","embeddings"]},
+    {"id":"206","company":"Crescent","logo":3,"title":"AI Integration Engineer","focus":"Connect model outputs with existing business systems.","city":"Hyderabad","source":"Naukri","score":86,"discoveredOn":"2026-11-25","tier":"Strong fit","skillIds":["python","docker","aws"]},
+    {"id":"207","company":"Pixelshift","logo":4,"title":"AI Product Engineer","focus":"Build and evaluate an AI writing assistant.","city":"Bengaluru","source":"LinkedIn","score":81,"discoveredOn":"2026-11-25","tier":"Strong fit","skillIds":["python","sql","llm-evaluation","docker","rag","aws","ci-cd","elasticsearch"]},
+    {"id":"208","company":"Fable Systems","logo":5,"title":"AI Engineer","focus":"Build an assistant that turns long documents into structured answers.","city":"Hyderabad","source":"Indeed","score":72,"discoveredOn":"2026-11-25","tier":"Possible fit","skillIds":["python","sql","fastapi","llm-evaluation","rag","aws","embeddings","ollama"]},
+    {"id":"209","company":"Tandem","logo":0,"title":"Applied AI Engineer","focus":"Develop an extraction service for financial operations.","city":"Hyderabad","source":"Naukri","score":68,"discoveredOn":"2026-11-25","tier":"Possible fit","skillIds":["python","sql","fastapi","rag","aws"]},
+    {"id":"210","company":"Zeno","logo":1,"title":"LLM Engineer","focus":"Design and test an internal language model gateway.","city":"Pune","source":"LinkedIn","score":60,"discoveredOn":"2026-11-25","tier":"Low fit","skillIds":["python","sql","fastapi","llm-evaluation","docker","rag","ci-cd","embeddings"]},
+    {"id":"211","company":"Oriel","logo":2,"title":"AI Platform Engineer","focus":"Make model deployments observable and repeatable.","city":"Remote","source":"Indeed","score":64,"discoveredOn":"2026-11-25","tier":"Low fit","skillIds":["sql","llm-evaluation","docker","postgresql","embeddings","ollama"]},
+    {"id":"212","company":"Vector Labs","logo":3,"title":"Machine Learning Engineer","focus":"Improve the quality of a recommendation pipeline.","city":"Remote","source":"Naukri","score":87,"discoveredOn":"2026-11-24","tier":"Strong fit","skillIds":["sql","fastapi","llm-evaluation","postgresql","ci-cd","ollama"]},
+    {"id":"213","company":"Coralstack","logo":4,"title":"GenAI Developer","focus":"Develop a document search experience with grounded answers.","city":"Bengaluru","source":"LinkedIn","score":81,"discoveredOn":"2026-11-24","tier":"Strong fit","skillIds":["sql","aws"]},
+    {"id":"214","company":"Indigo AI","logo":5,"title":"AI Automation Engineer","focus":"Automate review queues for operational teams.","city":"Bengaluru","source":"Indeed","score":52,"discoveredOn":"2026-11-24","tier":"Low fit","skillIds":["sql","elasticsearch"]},
+    {"id":"215","company":"Kiteworks","logo":0,"title":"AI Solutions Engineer","focus":"Connect enterprise data with a conversational interface.","city":"Pune","source":"Naukri","score":76,"discoveredOn":"2026-11-24","tier":"Possible fit","skillIds":["python","sql","llm-evaluation","rag","ci-cd","embeddings"]},
+    {"id":"216","company":"Gridline","logo":1,"title":"NLP Engineer","focus":"Classify and route incoming support requests.","city":"Hyderabad","source":"LinkedIn","score":78,"discoveredOn":"2026-11-24","tier":"Possible fit","skillIds":["python","sql","fastapi","rag","postgresql","ci-cd"]},
+    {"id":"217","company":"Altair Labs","logo":2,"title":"AI Backend Engineer","focus":"Build APIs for asynchronous model workflows.","city":"Pune","source":"Indeed","score":83,"discoveredOn":"2026-11-23","tier":"Strong fit","skillIds":["python","sql","fastapi","postgresql","aws","embeddings"]},
+    {"id":"218","company":"Pillar","logo":3,"title":"ML Infrastructure Engineer","focus":"Improve inference reliability and deployment speed.","city":"Pune","source":"Naukri","score":87,"discoveredOn":"2026-11-23","tier":"Strong fit","skillIds":["python","sql","fastapi","llm-evaluation","rag"]},
+    {"id":"219","company":"Radian","logo":4,"title":"AI Integration Engineer","focus":"Connect model outputs with existing business systems.","city":"Hyderabad","source":"LinkedIn","score":64,"discoveredOn":"2026-11-23","tier":"Low fit","skillIds":["sql","aws","ci-cd","ollama"]},
+    {"id":"220","company":"Lattice Bay","logo":5,"title":"AI Product Engineer","focus":"Build and evaluate an AI writing assistant.","city":"Hyderabad","source":"Indeed","score":46,"discoveredOn":"2026-11-23","tier":"Low fit","skillIds":["python","sql","fastapi","llm-evaluation","docker","postgresql","elasticsearch"]},
+    {"id":"221","company":"Basis Systems","logo":0,"title":"AI Engineer","focus":"Build an assistant that turns long documents into structured answers.","city":"Remote","source":"Naukri","score":52,"discoveredOn":"2026-11-23","tier":"Low fit","skillIds":["python","sql","fastapi","llm-evaluation","ci-cd","elasticsearch"]},
+    {"id":"222","company":"Orbit Labs","logo":0,"title":"Applied AI Engineer","focus":"Develop an extraction service for financial operations.","city":"Hyderabad","source":"LinkedIn","score":78,"discoveredOn":"2026-11-23","tier":"Possible fit","skillIds":["python","sql","llm-evaluation","rag","postgresql","ci-cd","embeddings"]},
+    {"id":"223","company":"Layerform","logo":1,"title":"LLM Engineer","focus":"Design and test an internal language model gateway.","city":"Remote","source":"Indeed","score":63,"discoveredOn":"2026-11-23","tier":"Low fit","skillIds":["python","sql","fastapi"]},
+    {"id":"224","company":"Prism AI","logo":2,"title":"AI Platform Engineer","focus":"Make model deployments observable and repeatable.","city":"Bengaluru","source":"Naukri","score":50,"discoveredOn":"2026-11-23","tier":"Low fit","skillIds":["python","fastapi","docker","ci-cd","ollama"]},
+    {"id":"225","company":"NimbleStack","logo":3,"title":"Machine Learning Engineer","focus":"Improve the quality of a recommendation pipeline.","city":"Hyderabad","source":"LinkedIn","score":80,"discoveredOn":"2026-11-22","tier":"Strong fit","skillIds":["python","sql","fastapi"]},
+    {"id":"226","company":"Helix Data","logo":4,"title":"GenAI Developer","focus":"Develop a document search experience with grounded answers.","city":"Remote","source":"Indeed","score":55,"discoveredOn":"2026-11-22","tier":"Low fit","skillIds":["python","sql","llm-evaluation","embeddings","ollama"]},
+    {"id":"227","company":"Signal Works","logo":5,"title":"AI Automation Engineer","focus":"Automate review queues for operational teams.","city":"Pune","source":"Naukri","score":48,"discoveredOn":"2026-11-22","tier":"Low fit","skillIds":["python","sql","llm-evaluation","rag","aws"]},
+    {"id":"228","company":"Pinecone Bay","logo":0,"title":"AI Solutions Engineer","focus":"Connect enterprise data with a conversational interface.","city":"Bengaluru","source":"LinkedIn","score":57,"discoveredOn":"2026-11-22","tier":"Low fit","skillIds":["python","sql","aws","ollama"]},
+    {"id":"229","company":"Raster Cloud","logo":1,"title":"NLP Engineer","focus":"Classify and route incoming support requests.","city":"Bengaluru","source":"Indeed","score":90,"discoveredOn":"2026-11-21","tier":"Strong fit","skillIds":["sql","llm-evaluation","rag","postgresql","ci-cd","embeddings"]},
+    {"id":"230","company":"Halftone","logo":2,"title":"AI Backend Engineer","focus":"Build APIs for asynchronous model workflows.","city":"Remote","source":"Naukri","score":87,"discoveredOn":"2026-11-21","tier":"Strong fit","skillIds":["sql","fastapi","llm-evaluation","docker","aws"]},
+    {"id":"231","company":"Vertex Loop","logo":3,"title":"ML Infrastructure Engineer","focus":"Improve inference reliability and deployment speed.","city":"Hyderabad","source":"LinkedIn","score":74,"discoveredOn":"2026-11-21","tier":"Possible fit","skillIds":["python","sql","fastapi","llm-evaluation","rag","ci-cd"]},
+    {"id":"232","company":"Brightwell","logo":4,"title":"AI Integration Engineer","focus":"Connect model outputs with existing business systems.","city":"Hyderabad","source":"Indeed","score":69,"discoveredOn":"2026-11-21","tier":"Possible fit","skillIds":["python","fastapi","docker"]},
+    {"id":"233","company":"Fluxbase","logo":5,"title":"AI Product Engineer","focus":"Build and evaluate an AI writing assistant.","city":"Bengaluru","source":"Naukri","score":71,"discoveredOn":"2026-11-21","tier":"Possible fit","skillIds":["python","sql","llm-evaluation","docker","embeddings"]},
+    {"id":"234","company":"Lumen Systems","logo":0,"title":"AI Engineer","focus":"Build an assistant that turns long documents into structured answers.","city":"Pune","source":"LinkedIn","score":72,"discoveredOn":"2026-11-21","tier":"Possible fit","skillIds":["sql","llm-evaluation"]},
+    {"id":"235","company":"Fieldstone","logo":1,"title":"Applied AI Engineer","focus":"Develop an extraction service for financial operations.","city":"Bengaluru","source":"Indeed","score":76,"discoveredOn":"2026-11-21","tier":"Possible fit","skillIds":["python","sql","llm-evaluation","docker","postgresql","aws","embeddings"]},
+    {"id":"236","company":"Parallax","logo":2,"title":"LLM Engineer","focus":"Design and test an internal language model gateway.","city":"Remote","source":"Naukri","score":90,"discoveredOn":"2026-11-20","tier":"Strong fit","skillIds":["python","sql","fastapi","docker","ci-cd","embeddings","ollama","elasticsearch"]},
+    {"id":"237","company":"Mintwave","logo":3,"title":"AI Platform Engineer","focus":"Make model deployments observable and repeatable.","city":"Bengaluru","source":"LinkedIn","score":70,"discoveredOn":"2026-11-20","tier":"Possible fit","skillIds":["python","fastapi","llm-evaluation","docker","rag","embeddings","ollama"]},
+    {"id":"238","company":"Sundial","logo":4,"title":"Machine Learning Engineer","focus":"Improve the quality of a recommendation pipeline.","city":"Pune","source":"Indeed","score":63,"discoveredOn":"2026-11-20","tier":"Low fit","skillIds":["sql","fastapi","docker","postgresql","ci-cd"]},
+    {"id":"239","company":"Monograph","logo":5,"title":"GenAI Developer","focus":"Develop a document search experience with grounded answers.","city":"Pune","source":"Naukri","score":46,"discoveredOn":"2026-11-20","tier":"Low fit","skillIds":["sql","llm-evaluation","rag","aws","ci-cd","elasticsearch"]},
+    {"id":"240","company":"Deep Harbor","logo":0,"title":"AI Automation Engineer","focus":"Automate review queues for operational teams.","city":"Hyderabad","source":"LinkedIn","score":81,"discoveredOn":"2026-11-19","tier":"Strong fit","skillIds":["python","fastapi","llm-evaluation","docker","ci-cd","ollama","elasticsearch"]},
+    {"id":"241","company":"Relay Labs","logo":1,"title":"AI Solutions Engineer","focus":"Connect enterprise data with a conversational interface.","city":"Hyderabad","source":"Indeed","score":72,"discoveredOn":"2026-11-19","tier":"Possible fit","skillIds":["python","sql","postgresql","ollama"]},
+    {"id":"242","company":"Cobalt","logo":2,"title":"NLP Engineer","focus":"Classify and route incoming support requests.","city":"Remote","source":"Naukri","score":79,"discoveredOn":"2026-11-19","tier":"Possible fit","skillIds":["python","sql","fastapi","rag","embeddings"]}
+  ]
+}
